@@ -27,8 +27,8 @@ The mode is on from the message that invokes it until the session ends or the us
 | doubts something the wiki already says | `verify` |
 
 - Count independent requests, not lookups. A familiar note or comparison target used as evidence for another route does not itself trigger `query`; put that lookup in the routed worker's kickoff so it can return the whole finding. Keep a separate `query` route when the user is also asking to recall prior study.
-- Choose among `term`, `concept` and `entity` by the note kinds in `principle-knowledge-notes`, whatever the user calls the page ("make it a term"); the routed worker raises a mismatch with the user.
-- A word counts as unknown when the user asks about it or newly uses it and the wiki has no page or alias for it. When a page or alias exists, the skill only adds new claims to it.
+- Choose among `term`, `concept` and `entity` by the note kinds in `principle-knowledge-notes`, whatever the user calls the page ("make it a term"); the routed worker raises a mismatch and carries out an approved move under that principle.
+- A word counts as unknown when the user asks about it or newly uses it and the wiki has no page or alias for it. When a page or alias exists, update it under `principle-knowledge-notes` instead of creating another.
 - Handing over means giving the material itself and asking to keep, save or ingest it; that request is what lets `ingest` save a Raw, so the kickoff quotes it verbatim. A link mentioned in passing is not a handover: its new words go to `term`, `concept` or `entity`, and the link stays a `[label](URL)` on their pages. An explicit request to save without compiling does not trigger `ingest`.
 - A How-to solved and confirmed in this conversation becomes a Guide page (a page kind, see `principle-knowledge-notes`), written by `ingest` Step 6's Guide rule from its [guide](../ingest/assets/guide.md) template; an unsolved How-to gets none.
 - The mode never creates a Map (MOC). Maps are made and updated by `ingest`'s Connect step, and `lint` reports pages a Map misses.

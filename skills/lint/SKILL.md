@@ -121,7 +121,7 @@ Report in the conversation using [report](references/report.md).
 
 - **Frontmatter** (key order, URL keys, retired keys and duplicate spellings, stray `status`, a known value): the owner, through the Obsidian Linter plugin; name the Linter rule or the key to change.
 - **Body and links** (link form, unlinked Entity names, horizontal rules, auto-zone headings, broken links): the owner, or the skill that writes that page (`ingest` and the page-writing skills) when it next touches it. A bare URL becomes `[label](URL)` with a label from the surrounding text or note title, never fetched; a `BROKEN` link is repaired only to a confirmed renamed target.
-- **Catalog and placement** (MOCs, wiki index and log, unregistered folders, kind values, Term retitles and reclassifications): the owner, with the registered folder or title from live policy; content gaps to `ingest`.
+- **Catalog and placement** (MOCs, wiki index and log, unregistered folders, kind values, Term retitles): the owner, with the registered folder or title from live policy; content gaps to `ingest`. For a Term, Concept or Entity reclassification, route to its writer (`term`, `concept` or `entity`) to move the page on owner approval under [principle-knowledge-notes](../principle-knowledge-notes/SKILL.md#writing-one-page).
 - **Claims and verification fields** (`confidence`, `verificationStatus`, Contradiction callouts, `explored`): `verify`.
 
 A writer still producing the old shape keeps doing so until its owner changes its instructions: report it again rather than chase it, and never edit another tool's configuration.
