@@ -35,7 +35,7 @@ Fill [term](assets/term.md), using only the sections the term needs. Open `princ
 - Personal Insights holds only context found in the owner's notes, quoted accurately and linked; keep the owner's observation apart from a study's outcome, and suggest a separate insight note only when it stands on its own.
 - Link to the whole Term, never to one of its sections, so the page stays the single target for the referent.
 - Related Terms lists up to two notes whose wikilinks resolve in this vault, each with a nested relationship bullet; omit unfilled slots rather than substituting missing targets. One relevant term without a page may follow as the final top-level bullet, a bare `[[Term]]` with its nested relationship bullet; create no page for it and use that unresolved link nowhere else. Write other missing terms as plain text.
-- In References, keep the scholarly entries unnumbered and record the scope actually inspected. Use one destination per entry: a verified source note or the full text (prefer the DOI URL when available). Do not repeat a destination already used elsewhere in the note.
+- In References, keep the scholarly entries unnumbered and record the scope actually inspected. Give each entry exactly one destination: a verified source note or the full text (prefer the DOI URL when available), even when `source` already lists that note. Do not repeat that destination elsewhere in the body.
 
 ## Step 5 — Link the work note
 
