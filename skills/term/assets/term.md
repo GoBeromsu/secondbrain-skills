@@ -53,7 +53,11 @@ verificationStatus: unverified
 
 ## Personal Insights
 
-{Context from the owner's own notes, quoted accurately and linked to the note it comes from.}
+### {Theme or judgment}
+
+{Scene in [[Owner record]]: what happened, the owner's own words where they carry the judgment, and why it mattered.}
+
+**Takeaway:** {Concrete next action or decision rule.}
 
 ## Related Terms
 

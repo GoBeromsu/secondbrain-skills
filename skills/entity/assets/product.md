@@ -42,7 +42,9 @@ website_url: {plain URL on any other host, including GitLab, github.io or cli.gi
 
 ### {Theme or judgment}
 
-{What the owner's records show about use, friction and reconsideration, each linked to its record; earlier views kept beside later ones, new interpretation labelled.}[^use]
+{Scene in [[Owner record]]: what happened, the owner's own words where they carry the judgment, and why it mattered.}
+
+**Takeaway:** {Concrete next action or decision rule.}
 
 ## References
 
@@ -51,4 +53,3 @@ website_url: {plain URL on any other host, including GitLab, github.io or cli.gi
 
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}
 [^mechanism]: {Locator, and the limit of this evidence when it changes how to read the claim.}
-[^use]: {Vault note and heading, and what the record alone does not confirm.}

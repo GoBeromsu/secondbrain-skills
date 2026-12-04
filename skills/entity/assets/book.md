@@ -67,7 +67,9 @@ Source: [{bookstore or publisher}]({URL}) · {observed | OCR}
 
 ### {Theme or judgment}
 
-{What the owner's records show about reading and using the book, each linked to its record.}[^use]
+{Scene in [[Owner record]]: what happened, the owner's own words where they carry the judgment, and why it mattered.}
+
+**Takeaway:** {Concrete next action or decision rule.}
 
 ## Derived
 
@@ -80,4 +82,3 @@ Source: [{bookstore or publisher}]({URL}) · {observed | OCR}
 
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}
 [^argument]: {Chapter and page, and whether the chapter was read in full.}
-[^use]: {Vault note and heading, and what the record alone does not confirm.}

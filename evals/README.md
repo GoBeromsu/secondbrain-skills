@@ -1,6 +1,6 @@
 # Evals
 
-Fixture vaults live in a local folder outside the repository. Fixture-based checks are opt-in and run only against these fixtures, never against a real vault. The fixture root has this layout:
+Shared fixture vaults live in a local folder outside the repository. Fixture-based checks are opt-in and run only against fixtures, never against a real vault. Personal Insights generates its own disposable vaults. The shared fixture root has this layout:
 
 ```text
 <dir>/fixture-vault/
@@ -21,6 +21,7 @@ Set `export SB_EVAL_FIXTURES="<dir>"` before running the examples below, or pass
 | `trigger_run.py` | Loads the whole plugin and records which skill each trigger query invokes, so siblings compete; also counts auto-invocations of `principle-*` and `secondbrain-mode`, which must be 0. |
 | `skill_creator_trigger.py` | Runs skill-creator's `run_eval.py` / `run_loop.py` with one project dir per query, so parallel workers do not see each other's temporary command. |
 | `baseline.sh` | Materializes a skill from a past release as skill-creator's `old_skill` baseline. |
+| `personal-insights/` | Synthetic Hermes A/B suite for evidence, attribution and takeaways in Term, Concept and Entity notes; see its [run instructions](personal-insights/README.md). |
 | `results/` | Workspaces and run outputs. Gitignored. |
 
 ## Fixture vault
