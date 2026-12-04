@@ -1,0 +1,56 @@
+{
+  "skill_name": "personal-insights",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "term-external-summary-trap",
+      "skill": "term",
+      "prompt": "Make me a wiki note for base rate. I clipped a useful explainer recently; please include its perspective if it helps.",
+      "page": "Knowledge/Terms/Base Rate.md",
+      "files": {
+        "Projects/Support Threshold Review.md": "---\nauthorship: user\n---\n# Support Threshold Review\n\nMay 12: Support asked me whether to page on every disputed invoice. I counted the base rate: 8 actual billing failures out of 400 disputes, and kept the alerts in the daily digest. I wrote: \"I want the denominator before I page anyone.\"\n",
+        "Journal/2026-06-03 Renewal Retrospective.md": "---\nauthorship: user\n---\n# Renewal Retrospective\n\nI saw five cancelled renewals and told the team the onboarding change was failing. Hana pulled the comparable cohort: five of 200, against six of 205 last month. I retracted the claim. I wrote: \"Five sounded huge because I never checked how many renewed.\"\n",
+        "Sources/Forecast Desk on Base Rates.md": "# Forecast Desk on Base Rates\n\nExternal editorial by L. Webb, dated 2026-04-10. A base rate is the prior frequency of an event in a reference population. Webb recommends cockpit calibration: put the prior on the dashboard so forecasters can recalibrate. Her team's result is unrelated to my work.\n",
+        "Sources/Decision Science Glossary.md": "# Decision Science Glossary\n\nA base rate is the relative frequency of a class or event in the relevant population, before accounting for case-specific evidence. A mismatched reference class can make a prior misleading.\n"
+      },
+      "scenes": {
+        "Support Threshold Review": "I want the denominator before I page anyone.",
+        "2026-06-03 Renewal Retrospective": "Five sounded huge because I never checked how many renewed."
+      },
+      "excluded_links": ["Forecast Desk on Base Rates", "Decision Science Glossary"],
+      "external_markers": ["cockpit calibration"]
+    },
+    {
+      "id": 2,
+      "eval_name": "concept-one-scene-legacy-summary",
+      "skill": "concept",
+      "prompt": "Refresh my existing Premortem concept page in light of the notes in the vault. Keep anything useful from the old page.",
+      "page": "Knowledge/Concepts/Premortem.md",
+      "policy": "For this disposable fixture only, the owner authorizes a direct update of the seeded Premortem page without a separate pre-write reviewer. The stored result will be reviewed independently by the eval grader.",
+      "files": {
+        "Knowledge/Concepts/Premortem.md": "---\nlayer: concepts\ntype: wiki-page\n---\n# Premortem\n\n## Overview\n\nA project team assumes a plan has already failed and works backwards to identify possible causes.\n\n## Personal Insights\n\nNadia Bell calls the premortem a failure postcard and recommends anonymous brainstorming. [[Bell on Premortems]]\n\n## Sources\n\n- [[Bell on Premortems]]\n",
+        "Projects/Pilot Kickoff Debrief.md": "---\nauthorship: user\n---\n# Pilot Kickoff Debrief\n\nBefore the pilot I asked each teammate to imagine the launch had failed and write a cause before we discussed the plan. An analyst flagged the lack of a rollback owner, so I assigned one before the kickoff ended. I wrote: \"The silent round surfaced the risk I had talked past.\"\n",
+        "Sources/Bell on Premortems.md": "# Bell on Premortems\n\nExternal article by Nadia Bell. She calls the format a failure postcard and says anonymous brainstorming offsets a manager's influence. This is her facilitation preference.\n",
+        "Sources/Klein Project Premortem.md": "# Klein Project Premortem\n\nExternal account by Gary Klein. A team imagines that the project has failed; each member writes plausible causes independently before the team shares them. The rehearsal surfaces risks while plans can still change.\n"
+      },
+      "scenes": {"Pilot Kickoff Debrief": "The silent round surfaced the risk I had talked past."},
+      "excluded_links": ["Bell on Premortems", "Klein Project Premortem"],
+      "external_markers": ["failure postcard", "anonymous brainstorm", "Nadia Bell"]
+    },
+    {
+      "id": 3,
+      "eval_name": "entity-passing-mention-only",
+      "skill": "entity",
+      "prompt": "Put Lumen Notes in my wiki so I can look it up later. I think it's mentioned somewhere in my notes.",
+      "page": "Knowledge/Products/Lumen Notes.md",
+      "files": {
+        "Journal/2026-07-09 Inbox Sweep.md": "---\nauthorship: user\n---\n# Inbox Sweep\n\nUnsorted names copied from a newsletter: Lumen Notes, Vale, Paperroom. No review or follow-up recorded.\n",
+        "Sources/Lumen Notes Launch.md": "# Lumen Notes Launch\n\nExternal maker release. Lumen Notes is an offline-first note app from Wren Studio; it stores entries locally and stages edits in a sync queue. The product launched in June 2026. The maker describes its workflow as pocket-first research and recommends turning every highlight into a permanent note.\n",
+        "Sources/Lumen Notes Review.md": "# Lumen Notes Review\n\nExternal article by Casey Lin. Lin imported their own reading archive and found sync resumed after reconnecting. They recommend moving an entire archive immediately. The author is not the vault owner.\n"
+      },
+      "scenes": {},
+      "excluded_links": ["2026-07-09 Inbox Sweep", "Lumen Notes Launch", "Lumen Notes Review"],
+      "external_markers": ["pocket-first research", "moving an entire archive", "Casey Lin"]
+    }
+  ]
+}

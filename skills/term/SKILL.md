@@ -21,7 +21,7 @@ Look it up as the principle describes, adding `obsidian unresolved verbose` filt
 
 ## Step 3 — Research
 
-Read the field's own definitions (dictionaries, textbooks, standards, glossaries, peer-reviewed work) and the owner's notes that mention the term. Open `principle-archival`.
+Read the field's own definitions (dictionaries, textbooks, standards, glossaries, peer-reviewed work). Open `principle-archival` and follow [Personal Insights](../principle-writing/SKILL.md#personal-insights) to find the owner's scenes.
 
 - Compare studies by the question they answer: what was done, who or what was measured, the unit and denominator, the result and its limits. Keep different outcomes distinct, label hypotheses, and separate original observations from replications and pooled estimates.
 
@@ -32,7 +32,7 @@ Fill [term](assets/term.md), using only the sections the term needs. Open `princ
 - Never title it with the abbreviation or a translation alone (`Work Breakdown Structure (WBS)`). `domain` holds quoted English field wikilinks.
 - Start with the definition and the finding or boundary that matters most. Explain it with a concrete example and distinguish the closest confusable idea. Use a table or formula for a worked numerical comparison. Preserve a superseded definition with its date and source.
 - Cite empirical, quantitative and historical claims where they appear. Follow [the hybrid citation rule](../principle-markdown/SKILL.md#quotation-and-attribution): name a scholarly author when developing their argument (`Kitchenham and Charters (2007, pp. 18–19)`); send readers to web or technical sources by footnote. Keep page, table or figure locators precise so readers can check the claim; verify quotations against the original.
-- Personal Insights holds only context found in the owner's notes, quoted accurately and linked; keep the owner's observation apart from a study's outcome, and suggest a separate insight note only when it stands on its own.
+- Write Personal Insights using `principle-writing`. Suggest a separate insight note only when it stands on its own.
 - Link to the whole Term, never to one of its sections, so the page stays the single target for the referent.
 - Related Terms lists up to two notes whose wikilinks resolve in this vault, each with a nested relationship bullet; omit unfilled slots rather than substituting missing targets. One relevant term without a page may follow as the final top-level bullet, a bare `[[Term]]` with its nested relationship bullet; create no page for it and use that unresolved link nowhere else. Write other missing terms as plain text.
 - In References, keep the scholarly entries unnumbered and record the scope actually inspected. Give each entry exactly one destination: a verified source note or the full text (prefer the DOI URL when available), even when `source` already lists that note. Do not repeat that destination elsewhere in the body.

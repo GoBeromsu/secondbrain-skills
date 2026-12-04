@@ -39,7 +39,9 @@ year: {publication year}
 
 ### {Theme or judgment}
 
-{What the owner's records show about reading, citing or using the paper, each linked to its record.}[^use]
+{Scene in [[Owner record]]: what happened, the owner's own words where they carry the judgment, and why it mattered.}
+
+**Takeaway:** {Concrete next action or decision rule.}
 
 ## Derived
 
@@ -53,4 +55,3 @@ year: {publication year}
 
 [^origin]: {Section and page, and the limit of this evidence when it changes how to read the claim.}
 [^method]: {Section, table or figure, and the limit of this evidence when it changes how to read the claim.}
-[^use]: {Vault note and heading, and what the record alone does not confirm.}

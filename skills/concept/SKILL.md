@@ -18,7 +18,7 @@ Look it up as the principle describes. Updating an existing page, open `principl
 
 ## Step 3 — Research
 
-Read the coiner's own account first, then the strongest independent treatments and the owner's notes that mention the idea, noting for each claim what its evidence does not establish. Open `principle-archival`.
+Read the coiner's own account first, then the strongest independent treatments, noting what each source cannot establish. Open `principle-archival` and follow [Personal Insights](../principle-writing/SKILL.md#personal-insights) to find the owner's scenes.
 
 ## Step 4 — Write the page
 
@@ -27,6 +27,7 @@ Fill [concept](assets/concept.md). Open `principle-writing` and `principle-markd
 - `layer` is `concepts`, or `theory`, `method` or `scale` for a paper-derived Concept.
 - Overview says what the idea offers the owner's work, in the page's own words.
 - Details answers reader questions (how it works, why it holds, where it applies, where it stops), compiled from every source rather than walking one source in order.
+- Write Personal Insights using `principle-writing`.
 - Terms links the field terms the idea uses; Related links neighbouring pages with the reason once.
 
 Optional blocks, deleted unless they apply:

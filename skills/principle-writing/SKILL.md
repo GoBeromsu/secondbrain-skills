@@ -32,6 +32,21 @@ The owner trusts that a sentence under their name is still theirs; a paraphrase 
 - Line-edit prose, preserving the author's voice and meaning, and only prose the task asked for.
 - Keep a sentence the owner wrote word for word when you revise the page around it: move it whole or leave it.
 
+## Personal Insights
+
+Help the owner recognize their own experience and decide what to do next. A clip can explain the subject; it cannot establish what happened to the owner.
+
+- Search vault records by name, aliases and related situations. Read hits in context for a scene where the owner encountered, tried, was asked about, or missed the subject. A bare mention or a copied example establishes no scene; an owner observation in a clip counts only when clearly theirs.
+- Group scenes under `###` headings named for the theme or judgment, not the date. Say what happened and why it mattered to the owner. Link the record in the paragraph and quote the owner's words verbatim when they carry the judgment. Keep changes of mind together and label any inference as interpretation, not an owner statement.
+- End with one **Takeaway:** a concrete next action or decision rule tied to the scenes. When none is documented, write only “No owner scene is documented in the vault.” One real scene is enough; don't pad it.
+- Keep useful outside perspectives attributed under `### External Views` in the relevant evidence section, outside Personal Insights. On revision, move useful existing material there instead of treating it as the owner's view.
+
+<examples>
+<example>[[Pilot Debrief]] records stopping the trial after the second timeout: “We couldn't tell retries from duplicates.” The owner needed a reliable count before judging stability. **Takeaway:** Add request IDs before the next trial.</example>
+<example>A teammate asked the owner to estimate staffing in [[Scheduling Call]]. The owner had the average but not the busiest-hour count. **Takeaway:** Bring the peak-hour count to the next staffing review.</example>
+<example>A reading list merely names the tool and a reviewer describes using it. Personal Insights: “No owner scene is documented in the vault.” Put the attributed review in External Views if useful.</example>
+</examples>
+
 ## Revise and consolidate
 
 An existing page is the owner's accumulated record. An update makes it better without losing anything valid on it.

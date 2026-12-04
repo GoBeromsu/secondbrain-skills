@@ -38,7 +38,9 @@ url: {plain URL of the canonical homepage}
 
 ### {Theme or judgment}
 
-{What the owner's records show about their dealings with it, each linked to its record.}[^use]
+{Scene in [[Owner record]]: what happened, the owner's own words where they carry the judgment, and why it mattered.}
+
+**Takeaway:** {Concrete next action or decision rule.}
 
 ## References
 
@@ -47,4 +49,3 @@ url: {plain URL of the canonical homepage}
 
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}
 [^work]: {Locator, and the limit of this evidence when it changes how to read the claim.}
-[^use]: {Vault note and heading, and what the record alone does not confirm.}

@@ -37,7 +37,7 @@ Look it up as the principle describes, adding handles and identifiers (ISBN, DOI
 One source rarely carries all the page needs, so collect evidence first and write second. Open `principle-archival`.
 
 - **The maker's or subject's own account.** Beyond what triggered the page, read their own pages for origin and mechanism: an about or history page, the documentation of the feature the owner cares about, release notes for what changed; for a repository, the README and the files that carry the claim at one commit. When a page that should carry the origin could not be found, say which was sought instead of stretching one source.
-- **The owner's record.** Search the whole vault for the name and aliases, not only the notes the request names: daily and periodic notes, project notes, essays, meeting notes. Read each hit in context and note its date; mentions scattered over years are where a change of view lives.
+- **The owner's record.** Use [Personal Insights](../principle-writing/SKILL.md#personal-insights) to look for scenes across daily, periodic, project and meeting notes, not just the notes the request names.
 - **The limits.** For each claim, note what its evidence does not establish: a maker's retrospective is not independent research, a documented rule is not a measured effect.
 
 ## Step 4 — Write the page
@@ -52,7 +52,7 @@ Fill the type's template. Open `principle-writing` and `principle-markdown`.
 - TL;DR's bold phrase says why it matters to the owner's work; on a person, the fact that matters most.
 - Origin separates the maker's or subject's account (who, when, background, the problem they said prompted it) from what it is today.
 - Explanation opens with one concrete worked example and follows the mechanism or work the owner depends on. Bold the one reading a newcomer usually gets wrong. Date changing features, prices, roles and versions.
-- Personal Insights goes under `###` headings named for a theme or judgment, never a dated list of mentions. Each paragraph cites its records, quotes the owner's sentence where it carries the judgment, and keeps an earlier view beside the later one that replaced it. A conclusion no record states is labelled interpretation. With no owner record, say so in one sentence.
+- Where the type has Personal Insights, write it using `principle-writing`.
 - One named footnote per source passage, reused, with its locator and, where it changes how the claim reads, the limit of that evidence.
 
 ## Type rules

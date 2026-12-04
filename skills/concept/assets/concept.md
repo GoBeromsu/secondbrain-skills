@@ -80,6 +80,14 @@ Reliability and validity are sample-dependent: one row per study here, never in 
 
 - {Validated groups, cultural and translation limits, self-report bias}
 
+## Personal Insights
+
+### {Theme or judgment}
+
+{Scene in [[Owner record]]: what happened, the owner's own words where they carry the judgment, and why it mattered.}
+
+**Takeaway:** {Concrete next action or decision rule.}
+
 ## Terms
 
 - [[{Term this concept uses}]]
