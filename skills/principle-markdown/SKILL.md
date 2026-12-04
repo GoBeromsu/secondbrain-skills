@@ -51,7 +51,7 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 
 - Link a note in the vault as `[[Note]]` and external material as `[name of the article or site](URL)`, so no raw URL is left in prose you write.
 - Convert a bare or backticked URL in text you write or restyle to that form; a real path or URL stays as it is where a command, code, quotation or captured source text has it.
-- Link the same note once per note, at its first mention in the body, and write it as plain text after that; this holds for terms and people alike.
+- Link the same target once per note, at its first mention in the body, and write it as plain text after that; this holds for notes, terms, people and external URLs alike. Repeating one `[[Note]]` or one `[label](URL)` adds no navigation and buries the prose; the References section is the one place a cited work's link may repeat.
 - Call a person by another name with `[[Full Name|Short Name]]` (`[[Ada Lovelace|Ada]]`).
 - Link a note only after reading the target confirms it supports what the sentence says, and create no page just to have a link target.
 - Embed an external image or video by its URL in image syntax (`![Diagram](https://example.com/diagram.png)`), not in an HTML tag, instead of downloading it into the vault; download only when the user asks.
