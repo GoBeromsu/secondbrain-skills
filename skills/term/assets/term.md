@@ -49,7 +49,7 @@ verificationStatus: unverified
 
 ### {Question the evidence answers}
 
-{What was done, who or what was measured, the unit and denominator, the result and its limits, cited at the passage that supports it.}[^method]
+{What was done, who or what was measured, the unit and denominator, the result and its limits, cited at the passage that supports it.}
 
 ## Personal Insights
 
@@ -66,6 +66,6 @@ verificationStatus: unverified
 
 ## References
 
-- {Full citation linked to the source: a vault wikilink, or [title](URL) for a web page} · {scope actually inspected}
+- {Full APA 7 entry for a scholarly work cited in the prose, with one source link} · {scope actually inspected}
 
-[^method]: {Method detail, quotation or caveat that would interrupt the explanation, with its precise locator.}
+[^1]: [label](URL) {for a web or technical source; reuse this marker for repeats.}
