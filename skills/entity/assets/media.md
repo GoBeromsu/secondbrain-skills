@@ -42,7 +42,23 @@ url: {plain URL of the channel, show or publication}
 
 ## Mentions
 
-![[{Entity Mentions}.base#Mentions]]
+```base
+filters:
+  and:
+    - file.hasLink(this.file)
+    - file.path != this.file.path
+views:
+  - type: cards
+    name: Mentions
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 24
+```
 
 ## Personal Insights
 
