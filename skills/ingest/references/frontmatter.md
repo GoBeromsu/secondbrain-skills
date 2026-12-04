@@ -29,7 +29,7 @@ No `created_by` or `authorship` default; a vault whose policy defines its own pr
 
 | Role | type | layer | status | Template |
 | --- | --- | --- | --- | --- |
-| Raw Source | `raw-source` | — | — | [raw](../assets/raw.md) |
+| Raw Source | `raw-source` | — | — | [raw](../assets/raw.md); mail: [mail](../assets/mail.md) |
 | Book chapter (Raw) | `raw-source` | — | — | [book chapter](../assets/book-chapter.md) |
 | Term | `wiki-page` | `terms` | — | [term](../../term/assets/term.md) |
 | Concept | `wiki-page` | `concepts`; `theory`, `method` or `scale` for a paper-derived Concept | — | [concept](../../concept/assets/concept.md) |
