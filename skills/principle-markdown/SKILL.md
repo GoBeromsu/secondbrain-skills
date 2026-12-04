@@ -27,6 +27,8 @@ A reader must be able to tell whose words they are reading: the source's, a tran
 - Put quoted source text, its translation, its interpretation and the writer's own words in separate paragraphs or under short labels (`Translation`, `Interpretation`, `My words`).
 - Keep a translation out of the blockquote that holds the original, and mark it as a translation.
 - Present a sentence as a quotation only when its source is named and contains it word for word.
+- When prose names a scholarly author to develop an argument, cite in APA 7 in text, without a link (`Author (Year, p. 12)`), and give the full APA 7 entry with one link in `## References`. The author and year orient the reader to the argument.
+- For web pages, GitHub commits and pull requests, specs, tools and datasets, use a numbered footnote (`[^1]` with `[^1]: [label](URL)`), not APA in-text or a References entry. Put the clickable link there so readers can jump to the source without interrupting the prose.
 
 ## Diagrams
 
@@ -42,16 +44,15 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 - Fill every value by YAML's own rules: lists stay lists with one item per value, and a value containing `"` or `\` follows double-quoted escaping.
 - Quote a wikilink in YAML (`"[[Name]]"`). Name an entity that has a page in the vault as that wikilink, not as plain text (`organization: "[[Imperial College London]]"`).
 - On a wiki page, sort keys alphabetically, as the vault's linter does.
-- On a wiki page, put an external URL under a key ending in `_url` (`blog_url`, `github_url`, `instagram_url`, `linkedin_url`, `website_url`, `x_url`, `youtube_url`), as a plain URL. Use `url` for a non-product Entity's canonical homepage only. For a product's repository or homepage, use `github_url` for the hosts `github.com` and `www.github.com`, regardless of path, and `website_url` for any other host, including `github.io`. A bare `url` on a product hides which host it points at, so a product does not use it; follow [`entity`'s update rules](../entity/SKILL.md) for legacy values. Put other web references in the body as `[label](URL)`. A Raw keeps the provenance keys its ingest schema defines, such as `source` and `referenced`.
+- On a wiki page, put an external URL under a key ending in `_url` (`blog_url`, `github_url`, `instagram_url`, `linkedin_url`, `website_url`, `x_url`, `youtube_url`), as a plain URL. Use `url` for a non-product Entity's canonical homepage only. For a product's repository or homepage, use `github_url` for the hosts `github.com` and `www.github.com`, regardless of path, and `website_url` for any other host, including `github.io`. A bare `url` on a product hides which host it points at, so a product does not use it; follow [`entity`'s update rules](../entity/SKILL.md) for legacy values. Put other web sources in citation footnotes. A Raw keeps the provenance keys its ingest schema defines, such as `source` and `referenced`.
 - Add `status` only to a note that tracks a lifecycle; elsewhere it is noise a Base will still filter on.
 - Leave `---` out of the body; Obsidian reads it as a frontmatter delimiter, not a separator.
 - Use the key the vault already uses for a meaning, and omit an optional key whose value is unknown rather than inventing one.
 
 ## Links and embeds
 
-- Link a note in the vault as `[[Note]]` and external material as `[name of the article or site](URL)`, so no raw URL is left in prose you write.
-- Convert a bare or backticked URL in text you write or restyle to that form; a real path or URL stays as it is where a command, code, quotation or captured source text has it.
-- Link the same target once per note, at its first mention in the body, and write it as plain text after that; this holds for notes, terms, people and external URLs alike. Repeating one `[[Note]]` or one `[label](URL)` adds no navigation and buries the prose; the References section is the one place a cited work's link may repeat.
+- Link a vault note as `[[Note]]` and an external destination as `[label](URL)` in its citation or other appropriate location. Do not leave raw URLs in authored prose; keep literal paths or URLs in commands, code, quotations and captured source text intact.
+- Use each URL or wikilink target at most once per note, counting frontmatter, the body, footnotes and References. Reuse the same `[^1]` for repeat web citations; use plain text for later mentions of a vault note. Repeating the destination adds no navigation.
 - Call a person by another name with `[[Full Name|Short Name]]` (`[[Ada Lovelace|Ada]]`).
 - Link a note only after reading the target confirms it supports what the sentence says, and create no page just to have a link target.
 - Embed an external image or video by its URL in image syntax (`![Diagram](https://example.com/diagram.png)`), not in an HTML tag, instead of downloading it into the vault; download only when the user asks.
