@@ -1,16 +1,20 @@
 ---
 aliases:
-  - "{handle, channel name, localized name or romanization}"
+  - "{handle, localized name or romanization}"
 author:
   - "{author the live policy names, otherwise the writing agent's role name}"
 blog_url: {plain URL of their blog}
+channels:
+  - "[[{media Entity this person runs or hosts}]]"
 date_created: {original creation date, or today for a new page}
 date_modified: {today, YYYY-MM-DD}
 description: "{one or two English sentences saying who the person is}"
 effort: {runtime-reported reasoning effort, or default}
 emails:
   - {email address a source states}
+github_url: {plain URL of their GitHub profile}
 instagram_url: {plain URL of their Instagram profile}
+last_interaction: {YYYY-MM-DD of the latest owner record showing direct contact}
 linkedin_url: {plain URL of their LinkedIn profile}
 model: {runtime-reported model id}
 organization: "[[{organization they belong to}]]"
@@ -18,11 +22,12 @@ phones:
   - "{phone number a source states}"
 related:
   - "[[{date_created} {Name}]]"  # only when the impressions note exists
-  - "[[{existing note this person connects to}]]"
+  - "[[{existing person or note this person connects to}]]"
 source:
   - "[[{Raw or owner record the page draws on}]]"
 tags:
   - {subject tag, about five}
+threads_url: {plain URL of their Threads profile}
 type: {person type the live policy uses}
 url: {plain URL of their personal homepage}
 x_url: {plain URL of their X profile}
@@ -32,25 +37,38 @@ youtube_url: {plain URL of their YouTube channel}
 # {Real name in its original language and script}
 
 > [!abstract] TL;DR
-> {Who they are and what they are known for.} **{The one fact that matters most.}**
+> {Who they are and what they do now.} **{What they mean to the owner, from the owner's records.}**
 
-## Origin
+## Recent
 
-{Background a source states: where they come from, training, and how they came to the work they are known for.}[^origin]
+- [[{YYYY-MM-DD}]] {What they did, said or published} — [{label}]({URL})
+- [[{YYYY-MM-DD}]] {What they did, said or published} — [[{Raw}]]
 
-## Explanation
+## In My Network
 
-{Their work and ideas the owner cares about, with one concrete example and changing roles dated.}[^work]
+**Last interaction:** [[{YYYY-MM-DD}]] {what happened}, in [[{owner record}]].
 
-## Updates
+{How they show up in the owner's records — met, followed, quoted, worked with, introduced by — and what that means for the owner, each sentence citing its record.}[^network]
 
-- [[{YYYY-MM-DD}]] {New fact about the person} — [{label}]({URL})
-- [[{YYYY-MM-DD}]] {New fact about the person} — [[{Raw}]]
+```mermaid
+flowchart LR
+  O(("{owner}")) -- "{relation from records}" --> P["{Name}"]
+  P -- "runs" --> C["{Channel}"]
+  P -- "{relation a source states}" --> Q["{existing person}"]
+```
+
+## Mentions
+
+![[{Entity Mentions}.base#Mentions]]
+
+## Background
+
+{Where they come from and how they came to the work they are known for, with changing roles dated.}[^origin]
 
 ## References
 
 - {Author or publisher}. [{Title}]({URL}).
 	- {Publication date, or that none is shown. What it establishes.}
 
+[^network]: {Vault note and heading, and what the record alone does not confirm.}
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}
-[^work]: {Locator, and the limit of this evidence when it changes how to read the claim.}
