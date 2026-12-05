@@ -49,14 +49,13 @@ Other runtimes are under [Install](#install).
 
 ## Packages
 
-Twenty-two independent packages. Every row links to the `SKILL.md` that defines it; its `description` is what an agent matches on. A `principle-*` package is never picked on its own; it is read when a package step or `secondbrain-mode` names it.
+Twenty-one independent packages. Every row links to the `SKILL.md` that defines it; its `description` is what an agent matches on. A `principle-*` package is never picked on its own; it is read when a package step or `secondbrain-mode` names it.
 
 | Shelf | Package | Job |
 | --- | --- | --- |
 | **Collect** | [`capture`](skills/capture/SKILL.md) | Save tabs, URLs, files, conversations or agent sessions as Inbox candidates. |
 | **Compile** | [`ingest`](skills/ingest/SKILL.md) | Turn a source, or a selected Inbox batch, into a preserved Raw note plus Wiki pages, Entities and Maps; refresh the qmd index. |
-| | [`onboard`](skills/onboard/SKILL.md) | Set up a fresh vault through an owner interview, or diagnose an existing one. |
-| | [`refresh-context`](skills/refresh-context/SKILL.md) | Refresh the Core Context snapshot the agent keeps about the owner. |
+| | [`onboard`](skills/onboard/SKILL.md) | Set up a fresh vault through an owner interview, write or revisit the owner's `Me.md`, or diagnose an existing vault. |
 | | [`term`](skills/term/SKILL.md) | Research a field term and write or update its Term page. |
 | | [`concept`](skills/concept/SKILL.md) | Research an idea or method and write or update its Concept page. |
 | | [`entity`](skills/entity/SKILL.md) | Research a named thing and write or update its Entity page from its type template. |

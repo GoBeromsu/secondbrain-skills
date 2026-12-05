@@ -16,7 +16,7 @@ Tools: `rg` for the deterministic sweep, `qmd query` for semantic counter-eviden
 
 ## Input
 
-Read the Core Context once per session (reuse it if already read this session) and the destination's live policy for where Raw, Wiki, Map and query notes live; do not assume folder names. The owner names the scope:
+Read the vault-root `Me.md` once per session (reuse it if already read this session) and the destination's live policy for where Raw, Wiki, Map and query notes live; do not assume folder names. The owner names the scope:
 
 - empty or `--full`: every Wiki page;
 - `--moc {Map}`: one Map cluster;

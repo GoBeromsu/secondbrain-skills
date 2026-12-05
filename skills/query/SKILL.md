@@ -8,7 +8,7 @@ license: MIT
 
 Answer a question by searching the wiki, synthesizing information, and optionally saving the result.
 
-Read [[Core Context]] once per session before substantial query work. The reuse axes are those registered in its §2; do not assume a fixed list or count.
+Read the vault-root `Me.md` once per session before substantial query work. The reuse axes are those registered in its `## Reuse Axes`; do not assume a fixed list or count.
 
 ## Input
 
@@ -71,7 +71,7 @@ When routed by secondbrain mode, apply these record updates only after a success
 
 ### Step 6: Reuse Axis
 
-Name the reuse axis the answer most likely feeds, chosen from the axes actually registered in [[Core Context]] §2; if none fits, say so. Close the answer, and any saved query note, with:
+Name the reuse axis the answer most likely feeds, chosen from the axes actually registered in Me's `## Reuse Axes`; if none fits, say so. Close the answer, and any saved query note, with:
 
 `This answer can be reused for {axis}: {one-sentence why}.`
 

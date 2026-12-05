@@ -8,7 +8,7 @@ license: MIT
 
 Capture preserves evidence in the Inbox and stops at the candidate note unless the owner routes it on. Compiling, and reviewing what waits, is `ingest`.
 
-Read the destination's Core Context once per session and its guideline (live policy) for the Inbox root and lanes. When the guideline leaves out a mapping this run needs, ask the owner once before writing; never guess a folder or invent a lane. Open `principle-knowledge-notes`, `principle-archival`, `principle-markdown` and `principle-editing` (each at `../<principle>/SKILL.md`) before writing.
+Read the destination's vault-root `Me.md` once per session and its guideline (live policy) for the Inbox root and lanes. When the guideline leaves out a mapping this run needs, ask the owner once before writing; never guess a folder or invent a lane. Open `principle-knowledge-notes`, `principle-archival`, `principle-markdown` and `principle-editing` (each at `../<principle>/SKILL.md`) before writing.
 
 Default output: one `YYYY-MM-DD-ai-research-{topic-slug}.md` bundle in the AI Research lane. The Clippings lane, same naming, is for a social post, a single web page, or a manifest-only capture without substantial conversation text; a saved page keeps its full original text, not an excerpt.
 
@@ -31,7 +31,7 @@ Chat conversations follow [conversations](references/conversations.md); agent se
 
 ## Process
 
-1. **Scope.** Resolve `topic`, `platforms`, `captureMode` (`transcript`, `manifest-only`, `curated-excerpts` or `mixed`), `nextStep` (`inbox-only`, `run-inbox` or `ingest-now`) and `collectionPurpose`. Ask one question for the whole bundle only when neither the task nor an earlier candidate states the purpose; save the answer verbatim. When the owner delegates, infer it from the source and the reuse axes in Core Context §2 and record the inference with its reason. A purpose never triggers compilation. If the topic or tab group is ambiguous, ask before operating the browser.
+1. **Scope.** Resolve `topic`, `platforms`, `captureMode` (`transcript`, `manifest-only`, `curated-excerpts` or `mixed`), `nextStep` (`inbox-only`, `run-inbox` or `ingest-now`) and `collectionPurpose`. Ask one question for the whole bundle only when neither the task nor an earlier candidate states the purpose; save the answer verbatim. When the owner delegates, infer it from the source and the reuse axes in Me's `## Reuse Axes` and record the inference with its reason. A purpose never triggers compilation. If the topic or tab group is ambiguous, ask before operating the browser.
 2. **Manifest.** Per member: platform, title, URL (session id and range for agent sessions), visible model/workspace, role (question answering, counterpoint, source evidence, follow-up).
 3. **Extract.** Prefer built-in copy/export that creates no public link, else the Fetching order. Record gaps, truncation, collapsed answers, failed extraction and paywalled or auth-only content as omissions and in the member's status. Keep chronology within a conversation and the owner's order across members.
 4. **Write.** Use the destination's AI Research Capture template; without one, the shape below. Always a new note; never overwrite or reorder an existing candidate. A later capture on the same topic lists the earlier one in `referenced`.

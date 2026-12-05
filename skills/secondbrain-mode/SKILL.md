@@ -31,6 +31,7 @@ The mode is on from the message that invokes it until the session ends or the us
 - A word counts as unknown when the user asks about it or newly uses it and the wiki has no page or alias for it. When a page or alias exists, the skill only adds new claims to it.
 - Handing over means giving the material itself and asking to keep, save or ingest it; that request is what lets `ingest` save a Raw, so the kickoff quotes it verbatim. A link mentioned in passing is not a handover: its new words go to `term`, `concept` or `entity`, and the link stays a `[label](URL)` on their pages. An explicit request to save without compiling does not trigger `ingest`.
 - A How-to solved and confirmed in this conversation becomes a Guide page (a page kind, see `principle-knowledge-notes`), written by `ingest` Step 6's Guide rule from its [guide](../ingest/assets/guide.md) template; an unsolved How-to gets none.
+- When the user states a lasting fact about themselves that the vault-root `Me.md` lacks or contradicts (a new link, role, name or reuse axis), the parent reads Me and asks one owner question proposing the exact line to add or change; this is the one owner question asked without a blocker. Edit Me only after a yes, as in `onboard`'s Revisit Me, and read it back. Me is not a wiki page: its edit stays out of the footer, and a passing remark about mood or plans is not a lasting fact.
 - The mode never creates a Map (MOC). Maps are made and updated by `ingest`'s Connect step, and `lint` reports pages a Map misses.
 
 ## Running a trigger
