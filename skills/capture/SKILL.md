@@ -10,7 +10,7 @@ Capture preserves evidence in the Inbox and stops at the candidate note unless t
 
 Read the destination's Core Context once per session and its guideline (live policy) for the Inbox root and lanes. When the guideline leaves out a mapping this run needs, ask the owner once before writing; never guess a folder or invent a lane. Open `principle-knowledge-notes`, `principle-archival`, `principle-markdown` and `principle-editing` (each at `../<principle>/SKILL.md`) before writing.
 
-Default output: one `YYYY-MM-DD-ai-research-{topic-slug}.md` bundle in the AI Research lane. The Clippings lane, same naming, is for short excerpts, social posts, a single web page, or a manifest-only capture without substantial conversation text.
+Default output: one `YYYY-MM-DD-ai-research-{topic-slug}.md` bundle in the AI Research lane. The Clippings lane, same naming, is for a social post, a single web page, or a manifest-only capture without substantial conversation text; a saved page keeps its full original text, not an excerpt.
 
 ## Rules
 
