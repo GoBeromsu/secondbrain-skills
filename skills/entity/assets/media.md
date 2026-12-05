@@ -8,6 +8,7 @@ date_modified: {today, YYYY-MM-DD}
 description: "{one or two English sentences saying what the publisher puts out}"
 effort: {runtime-reported reasoning effort, or default}
 feed_url: {plain URL of the RSS or podcast feed}
+instagram_url: {plain URL of the publisher's own Instagram account}
 model: {runtime-reported model id}
 operators:
   - "[[{person or organization behind it}]]"
@@ -29,7 +30,7 @@ url: {plain URL of the channel, show or publication}
 
 ## Origin
 
-{Who started it, when, and the purpose they stated.}[^origin]
+{Who runs it — [[{operator}]] — when it started, and the purpose they stated.}[^origin]
 
 ## Explanation
 
@@ -38,6 +39,26 @@ url: {plain URL of the channel, show or publication}
 ## Published
 
 - [[{YYYY-MM-DD}]] [[{Raw of one video, episode, issue or post}]] — {one line on what it covers}
+
+## Mentions
+
+```base
+filters:
+  and:
+    - file.hasLink(this.file)
+    - file.path != this.file.path
+views:
+  - type: cards
+    name: Mentions
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 24
+```
 
 ## Personal Insights
 
