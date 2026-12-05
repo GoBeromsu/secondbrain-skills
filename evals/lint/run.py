@@ -50,7 +50,7 @@ def run(script, args):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixtures", metavar="DIR", help="fixture root (default: SB_EVAL_FIXTURES)")
-    ap.add_argument("--skill-dir", default=os.path.join(ROOT, "skills", "lint"))
+    ap.add_argument("--skill-dir", default=os.path.join(ROOT, "plugin", "skills", "lint"))
     ap.add_argument("--json", help="write per-case results to this file")
     a = ap.parse_args(argv)
     fixture_root = a.fixtures or os.environ.get("SB_EVAL_FIXTURES")
@@ -89,7 +89,7 @@ def main(argv=None):
 
     lint = os.path.join(scripts, "link-lint.py")
     python = run(lint, ["--vault", vault, "--checks", "all", "--orphans", *policy])
-    if python[0] is None and python[2] == 2 and os.path.realpath(a.skill_dir) != os.path.realpath(os.path.join(ROOT, "skills", "lint")):
+    if python[0] is None and python[2] == 2 and os.path.realpath(a.skill_dir) != os.path.realpath(os.path.join(ROOT, "plugin", "skills", "lint")):
         # Older releases get credit for what they have: policy checks without --orphans (0.29.0),
         # or link-form rules only (0.28.1).
         python = run(lint, ["--vault", vault, "--checks", "all", *policy])

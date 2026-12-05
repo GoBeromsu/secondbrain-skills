@@ -80,7 +80,7 @@ There are three independent restores. Do only the ones the incident actually req
 Record the version that was running. If the client was upgraded, downgraded, or reinstalled between the last good run and the incident, put it back to the **exact** version that was running, not to "latest":
 
 ```bash
-npm install -g "obsidian-headless@<exact-version-from-evidence>"
+npm install -g "obsidian-headless@0.0.14"  # (use the version from evidence)
 ob --version
 ```
 

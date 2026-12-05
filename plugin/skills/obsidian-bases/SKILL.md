@@ -80,7 +80,7 @@ filters:
         - file.inFolder("Required Reading")
 ```
 
-The value of `and`/`or`/`not` is a list of expression strings or nested filter objects. To combine `and` with `or`, nest one inside the other; a single object cannot hold both keys. Filters and formulas share one expression language: `== != > < >= <=`, `&& || !`, `+ - * / %`, parentheses.
+The value of `and`/`or`/`not` is a list of expression strings or nested filter objects. To combine `and` with `or`, nest one inside the other; a single object cannot hold both keys. Filters and formulas share one expression language: `== != > < >= <=`, `&& || !expr`, `+ - * / %`, parentheses.
 
 ## Properties
 

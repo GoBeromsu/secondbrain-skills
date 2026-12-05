@@ -9,21 +9,15 @@ default  save every open view of the drawing (saveWithOutcome) and require `pers
          `:read source=disk` has the same element count as the live view
 Output: {drawing, saved, closed, elements}. Exit 1 when a save is not confirmed.
 """
-import argparse, json, subprocess, sys, time
+import argparse, json, sys, time
+
+from obs import cli
 
 X = "obsidian-excalidraw-plugin"
 
 
-def run(*args):
-    try:
-        r = subprocess.run(["obsidian", *args], capture_output=True, text=True, timeout=120)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        sys.exit(f"obsidian CLI failed: {e}")
-    return r.stdout.strip()
-
-
 def plugin(vault, cmd, payload):
-    out = run(f"vault={vault}", f"{X}:{cmd}", "json=" + json.dumps(dict(payload, apiVersion=1)))
+    out = cli(f"vault={vault}", f"{X}:{cmd}", "json=" + json.dumps(dict(payload, apiVersion=1)))[0]
     try:
         return json.loads(out[out.find("{"):])
     except ValueError:
@@ -32,10 +26,10 @@ def plugin(vault, cmd, payload):
 
 def js(vault, body):
     """Run an async snippet in Obsidian; it must assign its JSON-able result to window.__s."""
-    run(f"vault={vault}", "eval", "code=delete window.__s")
-    run(f"vault={vault}", "eval", "code=(async()=>{" + body + "})()")
+    cli(f"vault={vault}", "eval", "code=delete window.__s")
+    cli(f"vault={vault}", "eval", "code=(async()=>{" + body + "})()")
     for _ in range(40):
-        out = run(f"vault={vault}", "eval", "code=window.__s")
+        out = cli(f"vault={vault}", "eval", "code=window.__s")[0]
         if out.startswith("=> ") and out[3:].strip() != "undefined":
             return json.loads(out[3:])
         time.sleep(0.5)

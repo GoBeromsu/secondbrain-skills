@@ -4,7 +4,7 @@ Thanks for helping keep the library. This page covers how a change gets onto the
 
 ## Ground rules
 
-- **One job per package.** A package is one `skills/<name>/SKILL.md`. If a change makes a package do a second job, it belongs in another package.
+- **One job per package.** A package is one `plugin/skills/<name>/SKILL.md`. If a change makes a package do a second job, it belongs in another package.
 - **Judgment lives in Markdown.** Selection, classification and stopping rules are written in `SKILL.md`. A script answers one question and never gates a run.
 - **No shared runtime.** No package may require a sibling package, a router or a root skill.
 - **Evidence over claims.** Say which level a change reached (parsed, validated, rendered, run) and what it was run against. A passing check is not a runtime load.

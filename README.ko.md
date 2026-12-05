@@ -53,27 +53,27 @@ claude plugin install secondbrain-skills@secondbrain-skills
 
 | 서가 | 패키지 | 맡는 일 |
 | --- | --- | --- |
-| **모으기** | [`capture`](skills/capture/SKILL.md) | 탭, URL, 파일, 대화, 에이전트 세션을 Inbox 후보로 저장합니다. |
-| **엮기** | [`ingest`](skills/ingest/SKILL.md) | 자료 하나나 고른 Inbox 묶음을 보존된 Raw 노트와 위키 페이지, Entity, Map으로 만들고 qmd 색인을 새로 고칩니다. |
-| | [`onboard`](skills/onboard/SKILL.md) | 새 볼트를 소유자 인터뷰로 세팅하고, 소유자의 `Me.md`를 만들거나 고치고, 기존 볼트를 진단합니다. |
-| | [`term`](skills/term/SKILL.md) | 분야 용어를 조사해 Term 페이지를 쓰거나 고칩니다. |
-| | [`concept`](skills/concept/SKILL.md) | 아이디어나 방법론을 조사해 Concept 페이지를 쓰거나 고칩니다. |
-| | [`entity`](skills/entity/SKILL.md) | 이름 있는 대상을 조사해 타입별 템플릿으로 Entity 페이지를 쓰거나 고칩니다. |
-| **묻기** | [`query`](skills/query/SKILL.md) | 위키에서 출처를 달아 답하고, 빈 곳을 위키로 되돌립니다. |
-| **모드** | [`secondbrain-mode`](skills/secondbrain-mode/SKILL.md) | 켜 두면 새 단어, 방법론, 이름 있는 대상의 위키 작업을 서브에이전트에 맡깁니다. 하나면 포그라운드에서, 둘 이상이면 백그라운드에서 실행합니다. 상위 에이전트는 말없이 기다린 뒤 기록 결과를 한 줄로 보고합니다. |
-| **서가 관리** | [`lint`](skills/lint/SKILL.md) | 링크, 위치, frontmatter, 색인·로그 동기화 같은 기계적 건강 검사, 또는 개수만 보여 주는 상태 요약. |
-| | [`audit`](skills/audit/SKILL.md) | Map 묶음별로 위키 페이지를 표본 추출해 품질을 매깁니다(읽기 전용). |
-| | [`verify`](skills/verify/SKILL.md) | 한 페이지의 주장을 인용한 증거와 대조합니다. |
-| **원칙** | [`principle-editing`](skills/principle-editing/SKILL.md) | 쓰기 전에 대상을 확정하고, 요청한 것만 바꾸고, 다시 읽어 확인합니다. |
-| | [`principle-knowledge-notes`](skills/principle-knowledge-notes/SKILL.md) | Term, Concept, Guide, Entity 구분, Entity 타입, 볼트 영역별 허용 쓰기. |
-| | [`principle-archival`](skills/principle-archival/SKILL.md) | 기록의 출처, 원질서, 계층, 집합 기술. |
-| | [`principle-writing`](skills/principle-writing/SKILL.md) | 혼자 읽히는 노트, 조사 기록 배제, 저자의 목소리, 고쳐 통합하기. |
-| | [`principle-markdown`](skills/principle-markdown/SKILL.md) | 프런트매터, 링크, 블록, TL;DR, 인용, 노트 모양, 다이어그램. |
-| **Obsidian** | [`obsidian-bases`](skills/obsidian-bases/SKILL.md) | Obsidian Bases: `.base` 파일과 임베드된 base 블록. |
-| | [`obsidian-cli`](skills/obsidian-cli/SKILL.md) | 공식 `obsidian` CLI로 실행 중인 데스크톱 앱을 다룹니다. |
-| | [`obsidian-clipper`](skills/obsidian-clipper/SKILL.md) | Web Clipper 템플릿 JSON을 쓰고 고칩니다. |
-| | [`obsidian-sync`](skills/obsidian-sync/SKILL.md) | `ob` 클라이언트로 하는 헤드리스 Obsidian Sync. |
-| | [`obsidian-visualize`](skills/obsidian-visualize/SKILL.md) | JSON Canvas, Excalidraw, Pele mermaid 시각화. |
+| **모으기** | [`capture`](plugin/skills/capture/SKILL.md) | 탭, URL, 파일, 대화, 에이전트 세션을 Inbox 후보로 저장합니다. |
+| **엮기** | [`ingest`](plugin/skills/ingest/SKILL.md) | 자료 하나나 고른 Inbox 묶음을 보존된 Raw 노트와 위키 페이지, Entity, Map으로 만들고 qmd 색인을 새로 고칩니다. |
+| | [`onboard`](plugin/skills/onboard/SKILL.md) | 새 볼트를 소유자 인터뷰로 세팅하고, 소유자의 `Me.md`를 만들거나 고치고, 기존 볼트를 진단합니다. |
+| | [`term`](plugin/skills/term/SKILL.md) | 분야 용어를 조사해 Term 페이지를 쓰거나 고칩니다. |
+| | [`concept`](plugin/skills/concept/SKILL.md) | 아이디어나 방법론을 조사해 Concept 페이지를 쓰거나 고칩니다. |
+| | [`entity`](plugin/skills/entity/SKILL.md) | 이름 있는 대상을 조사해 타입별 템플릿으로 Entity 페이지를 쓰거나 고칩니다. |
+| **묻기** | [`query`](plugin/skills/query/SKILL.md) | 위키에서 출처를 달아 답하고, 빈 곳을 위키로 되돌립니다. |
+| **모드** | [`secondbrain-mode`](plugin/skills/secondbrain-mode/SKILL.md) | 켜 두면 새 단어, 방법론, 이름 있는 대상의 위키 작업을 서브에이전트에 맡깁니다. 하나면 포그라운드에서, 둘 이상이면 백그라운드에서 실행합니다. 상위 에이전트는 말없이 기다린 뒤 기록 결과를 한 줄로 보고합니다. |
+| **서가 관리** | [`lint`](plugin/skills/lint/SKILL.md) | 링크, 위치, frontmatter, 색인·로그 동기화 같은 기계적 건강 검사, 또는 개수만 보여 주는 상태 요약. |
+| | [`audit`](plugin/skills/audit/SKILL.md) | Map 묶음별로 위키 페이지를 표본 추출해 품질을 매깁니다(읽기 전용). |
+| | [`verify`](plugin/skills/verify/SKILL.md) | 한 페이지의 주장을 인용한 증거와 대조합니다. |
+| **원칙** | [`principle-editing`](plugin/skills/principle-editing/SKILL.md) | 쓰기 전에 대상을 확정하고, 요청한 것만 바꾸고, 다시 읽어 확인합니다. |
+| | [`principle-knowledge-notes`](plugin/skills/principle-knowledge-notes/SKILL.md) | Term, Concept, Guide, Entity 구분, Entity 타입, 볼트 영역별 허용 쓰기. |
+| | [`principle-archival`](plugin/skills/principle-archival/SKILL.md) | 기록의 출처, 원질서, 계층, 집합 기술. |
+| | [`principle-writing`](plugin/skills/principle-writing/SKILL.md) | 혼자 읽히는 노트, 조사 기록 배제, 저자의 목소리, 고쳐 통합하기. |
+| | [`principle-markdown`](plugin/skills/principle-markdown/SKILL.md) | 프런트매터, 링크, 블록, TL;DR, 인용, 노트 모양, 다이어그램. |
+| **Obsidian** | [`obsidian-bases`](plugin/skills/obsidian-bases/SKILL.md) | Obsidian Bases: `.base` 파일과 임베드된 base 블록. |
+| | [`obsidian-cli`](plugin/skills/obsidian-cli/SKILL.md) | 공식 `obsidian` CLI로 실행 중인 데스크톱 앱을 다룹니다. |
+| | [`obsidian-clipper`](plugin/skills/obsidian-clipper/SKILL.md) | Web Clipper 템플릿 JSON을 쓰고 고칩니다. |
+| | [`obsidian-sync`](plugin/skills/obsidian-sync/SKILL.md) | `ob` 클라이언트로 하는 헤드리스 Obsidian Sync. |
+| | [`obsidian-visualize`](plugin/skills/obsidian-visualize/SKILL.md) | JSON Canvas, Excalidraw, Pele mermaid 시각화. |
 
 ## 설치
 
@@ -129,7 +129,7 @@ grok plugin marketplace add GoBeromsu/secondbrain-skills
 <summary><b>Hermes</b></summary>
 
 ```sh
-hermes plugins install GoBeromsu/secondbrain-skills --enable
+hermes plugins install "https://github.com/GoBeromsu/secondbrain-skills#plugin" --enable
 ```
 
 portable 플러그인이며 스킬은 `<namespace>:<name>`으로 불리고, `plugins.auto_apply: true`면 자동으로 업데이트됩니다. Hermes에는 `v0.1.0` 태그를 설치하지 마십시오.
@@ -149,7 +149,7 @@ portable 플러그인이며 스킬은 `<namespace>:<name>`으로 불리고, `plu
 | --- | --- |
 | 플러그인 형식 | `claude plugin validate . --strict` |
 | 매니페스트가 파싱되고 이름과 버전이 모두 같은지 | [`scripts/validate.py`](scripts/validate.py) |
-| `skills/<name>/SKILL.md`의 frontmatter `name`이 폴더 이름과 같고 description이 1,024자 이내인지 | `scripts/validate.py` |
+| `plugin/skills/<name>/SKILL.md`의 frontmatter `name`이 폴더 이름과 같고 description이 1,024자 이내인지 | `scripts/validate.py` |
 | 모든 패키지가 두 README에 실려 있고 상대 링크가 모두 이어지는지 | `scripts/validate.py` |
 | 모든 이미지가 [에셋 원장](assets/asset-ledger.json)에 기록됐는지, SVG에 스크립트·외부 참조가 없는지, 아이콘이 정사각형 PNG인지 | `scripts/validate.py` |
 | 함께 싣는 스크립트가 컴파일되는지, 선택 시 `link-lint.py`가 [평가셋](evals/README.md)을 그대로 재현하는지 | `scripts/validate.py` |

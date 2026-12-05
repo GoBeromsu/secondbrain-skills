@@ -22,7 +22,7 @@ node --version && ob --version
 ob <command> --help      # the authority for this build
 ```
 
-This manual was written against 0.0.14. Read a subcommand's `--help` before a command that changes something, and use only a form the build documents; never guess a flag or hand-edit the client's config files. If `ob` is missing, say so and offer `npm install -g obsidian-headless`; do not install it as a side effect of a diagnosis.
+This manual was written against 0.0.14. Read a subcommand's `--help` before a command that changes something, and use only a form the build documents; never guess a flag or hand-edit the client's config files. If `ob` is missing, say so and offer `npm install -g obsidian-headless@0.0.14`; do not install it as a side effect of a diagnosis.
 
 `ob login` prompts for email, password and a 2FA code, so the user runs it in their own terminal. One login reaches every vault the account can see: separate pairings are not separate credentials.
 

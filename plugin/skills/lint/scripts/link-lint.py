@@ -4,8 +4,8 @@ import os
 import re
 import sys
 import unicodedata
-
-from daily_notes import daily_notes_folder, planned_daily_note
+from datetime import date
+from pathlib import Path
 
 BARE = re.compile(r"(?<![\w/\[<\"'=@])https?://[^\s<>\[\]()\"']+")
 AUTOLINK = re.compile(r"<https?://[^\s<>]+>")
@@ -559,6 +559,41 @@ def inbound_links(root, names):
             if not inside(spans, m.start(), m.end()):
                 out.update(t for t in resolve_path(link_target(m.group(2)), names) if t != rel)
     return out
+
+
+# The optional daily-notes role in a vault's live policy.
+ROLE = re.compile(r"^\|[ \t]*daily-notes[ \t]*\|[ \t]*`([^`\n]+)`[ \t]*\|[ \t]*`YYYY-MM-DD`(?=[ \t|])", re.M)
+ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def daily_notes_folder(vault):
+    root = Path(vault).resolve()
+    for name in ("AGENTS.md", "Guideline.md"):
+        policy = root / name
+        if not policy.is_file() or not policy.resolve().is_relative_to(root):
+            continue
+        matches = ROLE.findall(policy.read_text(encoding="utf-8"))
+        if matches:
+            folder = matches[0].strip().rstrip("/")
+            if len(matches) == 1 and all(part not in ("", ".", "..") for part in folder.split("/")):
+                return unicodedata.normalize("NFC", folder)
+            return None
+    return None
+
+
+def planned_daily_note(target, folder):
+    if folder is None:
+        return False
+    target = unicodedata.normalize("NFC", target.split("|", 1)[0].strip())
+    parent, _, basename = target.lstrip("/").rpartition("/")
+    stem = basename.removesuffix(".md")
+    if ("/" in target and parent != folder) or not ISO_DATE.fullmatch(stem):
+        return False
+    try:
+        date.fromisoformat(stem)
+    except ValueError:
+        return False
+    return True
 
 
 def find_policy(rel, text, names, paths, entities, pattern, wiki, lifecycle, entity_folders, book_types,

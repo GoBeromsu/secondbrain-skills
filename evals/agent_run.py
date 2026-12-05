@@ -38,11 +38,12 @@ from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LINK_LINT = os.path.join(ROOT, "skills", "lint", "scripts", "link-lint.py")
+PLUGIN_DIR = os.path.join(ROOT, "plugin")
+LINK_LINT = os.path.join(PLUGIN_DIR, "skills", "lint", "scripts", "link-lint.py")
 BASELINE_REF = "1c73d0b"
 CONFIGS = {"new": "with_skill", "old": "old_skill"}
 WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]")
-MODE_TRIGGERS = Path(ROOT, "skills", "secondbrain-mode", "SKILL.md").read_text(encoding="utf-8").split(
+MODE_TRIGGERS = Path(PLUGIN_DIR, "skills", "secondbrain-mode", "SKILL.md").read_text(encoding="utf-8").split(
     "## Triggers\n", 1)[1].split("\n## ", 1)[0]
 MODE_ROUTES = frozenset(re.findall(r"^\|[^|]+\|\s*`([\w-]+)`\s*\|$", MODE_TRIGGERS, re.M))
 
@@ -301,7 +302,7 @@ def ck_headings(ctx, e):
     t = ctx.text(e["file"])
     if t is None:
         return missing(ctx, e["file"])
-    with open(os.path.join(ROOT, e["template"]), encoding="utf-8") as f:
+    with open(os.path.join(PLUGIN_DIR, e["template"]), encoding="utf-8") as f:
         tmpl = h2s(f.read())
     got = h2s(t)
     bad = []
@@ -1379,7 +1380,7 @@ def self_test():
         fixture = source / "fixture"
         fixture.mkdir()
         with tempfile.TemporaryDirectory(dir=tmp) as launch_tmp:
-            with patch(__name__ + ".ROOT", str(source)), patch.object(subprocess, "run", side_effect=OSError("launch failed")):
+            with patch(__name__ + ".PLUGIN_DIR", str(source)), patch.object(subprocess, "run", side_effect=OSError("launch failed")):
                 try:
                     run_in_snapshot({}, fixture, {"prompt": "test"}, "new", "test", 1, "example",
                                     launch_tmp, failure_out)
@@ -1966,7 +1967,7 @@ def run_in_snapshot(spec, fixture, case, config, model, timeout, skill, tmp, out
     copy_evidence(vault, os.path.join(out, "vault-before"))
     old_mode = spec.get("mode") and config == "old"
     entry_skill = None if old_mode else spec["baseline_skill"] if config == "old" else skill
-    hashes = materialize_plugin(ROOT, plugin, entry_skill, baseline=config == "old", skills_root=skills_root)
+    hashes = materialize_plugin(PLUGIN_DIR, plugin, entry_skill, baseline=config == "old", skills_root=skills_root)
     save_staged_evidence(out, hashes)
     launch_paths = {"plugin": launch_path_spellings(plugin),
                     "skill_entrypoint": launch_path_spellings(hashes["skill_entrypoint"])}

@@ -136,7 +136,7 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--model", default="opus")
     ap.add_argument("--timeout", type=int, default=90)
-    ap.add_argument("--plugin", default=ROOT)
+    ap.add_argument("--plugin", default=os.path.join(ROOT, "plugin"))
     ap.add_argument("--full", action="store_true", help="run each query to its final result and scan every Skill call")
     ap.add_argument("--json", default=None)
     a = ap.parse_args(argv)
