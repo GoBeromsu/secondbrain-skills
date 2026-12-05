@@ -12,7 +12,7 @@ Set `export SB_EVAL_FIXTURES="<dir>"` before running the examples below, or pass
 
 | Path | What it is |
 | --- | --- |
-| `<dir>/lint-links/` | External regression case for `skills/lint/scripts/link-lint.py` link-form rules. When opted in, `scripts/validate.py` checks that the script reproduces `expected.tsv`. |
+| `<dir>/lint-links/` | External regression case for `plugin/skills/lint/scripts/link-lint.py` link-form rules. When opted in, `scripts/validate.py` checks that the script reproduces `expected.tsv`. |
 | `<dir>/fixture-vault/` | Shared external fixture vault. `Guideline.md` is its live policy. |
 | `lint/evals.json` | skill-creator eval set for `lint`: one case per check, with the findings it expects, plus `trigger_evals` for description optimization. |
 | `lint/run.py` | Runs the lint scripts on the fixture vault and grades the mechanical cases in `lint/evals.json` (those with `paths`). The report-only case and `trigger_evals` need agent runs, below. |
@@ -62,7 +62,7 @@ python3 evals/lint/run.py --json evals/results/lint-workspace/new_skill.json
 
 `baseline.sh <skill> [commit]` works for any skill that exists at that commit. It extracts every skill of that commit, so links from the snapshot to sibling skills (`../ingest/...`) still resolve; point the `old_skill` subagent at `old-skills/<skill>`. A baseline without the policy checks only runs its link-form rules, so it gets credit just for those.
 
-Agent-level runs follow skill-creator's "Running and evaluating test cases": for each case in `lint/evals.json`, give one subagent `skills/lint` and another the snapshot, stage a separate copy of `fixture-vault/` in each run's working directory, use the same `prompt`, and save the outputs to `evals/results/lint-workspace/iteration-<N>/<eval_name>/with_skill/outputs/` and `.../old_skill/outputs/`. Then grade each case against its `expectations` and aggregate the results with skill-creator's `aggregate_benchmark`.
+Agent-level runs follow skill-creator's "Running and evaluating test cases": for each case in `lint/evals.json`, give one subagent `plugin/skills/lint` and another the snapshot, stage a separate copy of `fixture-vault/` in each run's working directory, use the same `prompt`, and save the outputs to `evals/results/lint-workspace/iteration-<N>/<eval_name>/with_skill/outputs/` and `.../old_skill/outputs/`. Then grade each case against its `expectations` and aggregate the results with skill-creator's `aggregate_benchmark`.
 
 For description optimization, extract the trigger set and pass it to skill-creator's `run_loop.py`:
 
@@ -90,7 +90,7 @@ python3 evals/agent_run.py term --grade-only --iteration 1
 python3 evals/trigger_run.py                     # whole-plugin trigger routing, 3 runs per query
 SKILL_CREATOR=<skill-creator dir> PATH=<claude shim>:$PATH \
   python3 evals/skill_creator_trigger.py run_loop --eval-set evals/results/term-workspace/trigger-evals.json \
-  --skill-path skills/term --model opus --max-iterations 5 --timeout 90 --report none
+  --skill-path plugin/skills/term --model opus --max-iterations 5 --timeout 90 --report none
 ```
 
 The `claude` shim for skill-creator's scripts adds `--setting-sources project,local --strict-mcp-config`. The baseline for `term`, `concept` and `entity` is 0.28.1's `principle-knowledge-notes`, which held their templates; `secondbrain-mode` has no 0.28.1 counterpart, so its baseline gets the whole 0.28.1 skills tree.

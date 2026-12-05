@@ -5,14 +5,14 @@ Run from anywhere: `python3 scripts/validate.py`. Exits non-zero on any failure.
 It answers one question each and judges nothing a skill should judge:
 
   manifests   every manifest parses, names agree, every version agrees
-  skills      every skills/<name>/SKILL.md has valid frontmatter whose name is the folder
+  skills      every plugin/skills/<name>/SKILL.md has valid frontmatter whose name is the folder
   links       every relative link in the READMEs resolves, and both READMEs list every package
   assets      every image file is recorded in assets/asset-ledger.json and vice versa
   icon        the plugin icon is a square PNG of 512-2048 px under 2 MB
   scripts     every bundled Python script compiles
 
 Set SB_EVAL_FIXTURES to the external fixture root to also check that
-skills/lint/scripts/link-lint.py reproduces <root>/lint-links/expected.tsv.
+plugin/skills/lint/scripts/link-lint.py reproduces <root>/lint-links/expected.tsv.
 """
 import json
 import os
@@ -24,13 +24,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MANIFESTS = [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".codex-plugin/plugin.json", "plugin.json", ".agents/plugins/marketplace.json"]
+PLUGIN = "plugin"  # the runtime subdir every distribution installs; nothing else ships
+MANIFESTS = [f"{PLUGIN}/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json", f"{PLUGIN}/.codex-plugin/plugin.json", f"{PLUGIN}/plugin.json", ".agents/plugins/marketplace.json"]
 VERSIONED = MANIFESTS[:4]
 NAME = "secondbrain-skills"
 NAME_RX = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 IMAGE_EXT = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
 READMES = ["README.md", "README.ko.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "ACKNOWLEDGEMENTS.md"]
-ICON = "assets/icon.png"
+ICON = f"{PLUGIN}/icon.png"
 
 errors: list[str] = []
 
@@ -67,9 +68,15 @@ def check_manifests():
         fail("manifests", "versions disagree: " + ", ".join(f"{k}={v}" for k, v in versions.items()))
     if None in versions.values():
         fail("manifests", "a manifest has no version")
-    codex = data.get(".codex-plugin/plugin.json", {})
-    if codex and not (ROOT / codex.get("skills", "./skills/")).is_dir():
-        fail("manifests", ".codex-plugin/plugin.json: skills path does not exist")
+    codex = data.get(f"{PLUGIN}/.codex-plugin/plugin.json", {})
+    if codex and not (ROOT / PLUGIN / codex.get("skills", "./skills/")).is_dir():
+        fail("manifests", f"{PLUGIN}/.codex-plugin/plugin.json: skills path does not exist")
+    for rel in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+        for p in data.get(rel, {}).get("plugins", []):
+            src = p.get("source")
+            path = src.get("path") if isinstance(src, dict) else src
+            if path is not None and (ROOT / path).resolve() != (ROOT / PLUGIN).resolve():
+                fail("manifests", f"{rel}: plugin source {path!r} must point at ./{PLUGIN}")
     return next(iter(versions.values()), None)
 
 
@@ -91,36 +98,36 @@ def frontmatter(text):
 
 
 def check_skills():
-    root = ROOT / "skills"
+    root = ROOT / PLUGIN / "skills"
     names = []
     for entry in sorted(root.iterdir()):
         if entry.name.startswith("."):
             continue
         if not entry.is_dir():
-            fail("skills", f"skills/{entry.name}: only package folders belong in skills/")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}: only package folders belong in skills/")
             continue
         skill = entry / "SKILL.md"
         if not skill.is_file():
-            fail("skills", f"skills/{entry.name}: no SKILL.md")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}: no SKILL.md")
             continue
         fm = frontmatter(skill.read_text())
         if fm is None:
-            fail("skills", f"skills/{entry.name}/SKILL.md: no YAML frontmatter")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}/SKILL.md: no YAML frontmatter")
             continue
         name, desc = fm.get("name", ""), fm.get("description", "")
         if name != entry.name:
-            fail("skills", f"skills/{entry.name}/SKILL.md: name {name!r} does not match its folder")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}/SKILL.md: name {name!r} does not match its folder")
         if not NAME_RX.match(name) or len(name) > 64:
-            fail("skills", f"skills/{entry.name}/SKILL.md: name must be lowercase-hyphenated, at most 64 characters")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}/SKILL.md: name must be lowercase-hyphenated, at most 64 characters")
         if not desc:
-            fail("skills", f"skills/{entry.name}/SKILL.md: empty description")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}/SKILL.md: empty description")
         elif len(desc) > 1024:
-            fail("skills", f"skills/{entry.name}/SKILL.md: description is {len(desc)} characters (max 1024)")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}/SKILL.md: description is {len(desc)} characters (max 1024)")
         if "<" in desc and ">" in desc and re.search(r"<[a-zA-Z/][^>]*>", desc):
-            fail("skills", f"skills/{entry.name}/SKILL.md: description contains an XML/HTML tag")
+            fail("skills", f"{PLUGIN}/skills/{entry.name}/SKILL.md: description contains an XML/HTML tag")
         names.append(name)
     if not names:
-        fail("skills", "no packages found under skills/")
+        fail("skills", f"no packages found under {PLUGIN}/skills/")
     return names
 
 
@@ -159,9 +166,9 @@ def check_readme_packages(names):
     for rel in READMES[:2]:
         text = (ROOT / rel).read_text() if (ROOT / rel).is_file() else ""
         for name in names:
-            if f"(skills/{name}/SKILL.md)" not in text:
-                fail("links", f"{rel}: package {name} is not listed (expected a link to skills/{name}/SKILL.md)")
-        for listed in sorted(set(re.findall(r"\(skills/([a-z0-9-]+)/SKILL\.md\)", text)) - set(names)):
+            if f"({PLUGIN}/skills/{name}/SKILL.md)" not in text:
+                fail("links", f"{rel}: package {name} is not listed (expected a link to {PLUGIN}/skills/{name}/SKILL.md)")
+        for listed in sorted(set(re.findall(rf"\({PLUGIN}/skills/([a-z0-9-]+)/SKILL\.md\)", text)) - set(names)):
             fail("links", f"{rel}: lists {listed}, which is not a package")
 
 
@@ -173,7 +180,7 @@ def check_assets(files):
         fail("assets", f"assets/asset-ledger.json: {e}")
         return
     listed = {a["path"] for a in ledger.get("assets", [])}
-    images = {f for f in files if Path(f).suffix.lower() in IMAGE_EXT and not f.startswith(("skills/", "evals/"))}
+    images = {f for f in files if Path(f).suffix.lower() in IMAGE_EXT and not f.startswith((f"{PLUGIN}/skills/", "evals/"))}
     for f in sorted(images - listed):
         fail("assets", f"{f}: image is not recorded in assets/asset-ledger.json")
     for f in sorted(listed - files):
@@ -202,7 +209,7 @@ def check_icon():
 
 
 def check_scripts():
-    for py in sorted((ROOT / "skills").glob("*/scripts/*.py")) + sorted((ROOT / "scripts").rglob("*.py")):
+    for py in sorted((ROOT / PLUGIN / "skills").glob("*/scripts/*.py")) + sorted((ROOT / "scripts").rglob("*.py")):
         try:
             py_compile.compile(str(py), doraise=True, cfile=None)
         except py_compile.PyCompileError as e:
@@ -210,7 +217,7 @@ def check_scripts():
 
 
 def check_lint_eval(fixture_root):
-    script = ROOT / "skills/lint/scripts/link-lint.py"
+    script = ROOT / PLUGIN / "skills/lint/scripts/link-lint.py"
     case = Path(fixture_root).expanduser().resolve() / "lint-links"
     expected = case / "expected.tsv"
     if not (case / "vault").is_dir() or not expected.is_file():

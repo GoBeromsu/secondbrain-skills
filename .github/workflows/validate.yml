@@ -34,3 +34,4 @@ jobs:
           node-version: "22"
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate . --strict
+      - run: claude plugin validate plugin --strict

@@ -129,7 +129,7 @@ def collect(case, entry, model, run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--old-skills", required=True, type=Path)
-    parser.add_argument("--new-skills", default=HERE.parents[1] / "skills", type=Path)
+    parser.add_argument("--new-skills", default=HERE.parents[1] / "plugin" / "skills", type=Path)
     parser.add_argument("--collect-only", action="store_true", help="Verify and collect retained runs")
     parser.add_argument("--case", type=int, help="Run only this case on both models and skill versions")
     parser.add_argument("workspace", type=Path, help="Iteration directory")

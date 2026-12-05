@@ -53,27 +53,27 @@ Twenty-one independent packages. Every row links to the `SKILL.md` that defines 
 
 | Shelf | Package | Job |
 | --- | --- | --- |
-| **Collect** | [`capture`](skills/capture/SKILL.md) | Save tabs, URLs, files, conversations or agent sessions as Inbox candidates. |
-| **Compile** | [`ingest`](skills/ingest/SKILL.md) | Turn a source, or a selected Inbox batch, into a preserved Raw note plus Wiki pages, Entities and Maps; refresh the qmd index. |
-| | [`onboard`](skills/onboard/SKILL.md) | Set up a fresh vault through an owner interview, write or revisit the owner's `Me.md`, or diagnose an existing vault. |
-| | [`term`](skills/term/SKILL.md) | Research a field term and write or update its Term page. |
-| | [`concept`](skills/concept/SKILL.md) | Research an idea or method and write or update its Concept page. |
-| | [`entity`](skills/entity/SKILL.md) | Research a named thing and write or update its Entity page from its type template. |
-| **Ask** | [`query`](skills/query/SKILL.md) | Answer from the Wiki with citations, and feed gaps back into it. |
-| **Mode** | [`secondbrain-mode`](skills/secondbrain-mode/SKILL.md) | While on, route new words, methods and named things to wiki workers. One runs in the foreground; two or more run in the background. The parent waits silently and reports writes in one line. |
-| **Shelf care** | [`lint`](skills/lint/SKILL.md) | Mechanical health: links, placement, frontmatter, index and log sync; or a counts-only status snapshot. |
-| | [`audit`](skills/audit/SKILL.md) | Sample Wiki pages per Map cluster and score their quality, read-only. |
-| | [`verify`](skills/verify/SKILL.md) | Check one page's claims against its cited evidence. |
-| **Principles** | [`principle-editing`](skills/principle-editing/SKILL.md) | State the target before a write, change only what was asked, read it back. |
-| | [`principle-knowledge-notes`](skills/principle-knowledge-notes/SKILL.md) | Term, Concept, Guide or Entity; Entity types; which writes each vault area allows. |
-| | [`principle-archival`](skills/principle-archival/SKILL.md) | Provenance, original order, hierarchy and collective description of records. |
-| | [`principle-writing`](skills/principle-writing/SKILL.md) | Standalone notes, no research log, the author's voice, revise and consolidate. |
-| | [`principle-markdown`](skills/principle-markdown/SKILL.md) | Frontmatter, links, blocks, TL;DR, quotation, note shape and diagrams. |
-| **Obsidian** | [`obsidian-bases`](skills/obsidian-bases/SKILL.md) | Obsidian Bases: `.base` files and embedded base blocks. |
-| | [`obsidian-cli`](skills/obsidian-cli/SKILL.md) | Drive the running desktop app through the official `obsidian` CLI. |
-| | [`obsidian-clipper`](skills/obsidian-clipper/SKILL.md) | Author and repair Web Clipper template JSON. |
-| | [`obsidian-sync`](skills/obsidian-sync/SKILL.md) | Headless Obsidian Sync with the `ob` client. |
-| | [`obsidian-visualize`](skills/obsidian-visualize/SKILL.md) | JSON Canvas, Excalidraw and Pele mermaid visuals. |
+| **Collect** | [`capture`](plugin/skills/capture/SKILL.md) | Save tabs, URLs, files, conversations or agent sessions as Inbox candidates. |
+| **Compile** | [`ingest`](plugin/skills/ingest/SKILL.md) | Turn a source, or a selected Inbox batch, into a preserved Raw note plus Wiki pages, Entities and Maps; refresh the qmd index. |
+| | [`onboard`](plugin/skills/onboard/SKILL.md) | Set up a fresh vault through an owner interview, write or revisit the owner's `Me.md`, or diagnose an existing vault. |
+| | [`term`](plugin/skills/term/SKILL.md) | Research a field term and write or update its Term page. |
+| | [`concept`](plugin/skills/concept/SKILL.md) | Research an idea or method and write or update its Concept page. |
+| | [`entity`](plugin/skills/entity/SKILL.md) | Research a named thing and write or update its Entity page from its type template. |
+| **Ask** | [`query`](plugin/skills/query/SKILL.md) | Answer from the Wiki with citations, and feed gaps back into it. |
+| **Mode** | [`secondbrain-mode`](plugin/skills/secondbrain-mode/SKILL.md) | While on, route new words, methods and named things to wiki workers. One runs in the foreground; two or more run in the background. The parent waits silently and reports writes in one line. |
+| **Shelf care** | [`lint`](plugin/skills/lint/SKILL.md) | Mechanical health: links, placement, frontmatter, index and log sync; or a counts-only status snapshot. |
+| | [`audit`](plugin/skills/audit/SKILL.md) | Sample Wiki pages per Map cluster and score their quality, read-only. |
+| | [`verify`](plugin/skills/verify/SKILL.md) | Check one page's claims against its cited evidence. |
+| **Principles** | [`principle-editing`](plugin/skills/principle-editing/SKILL.md) | State the target before a write, change only what was asked, read it back. |
+| | [`principle-knowledge-notes`](plugin/skills/principle-knowledge-notes/SKILL.md) | Term, Concept, Guide or Entity; Entity types; which writes each vault area allows. |
+| | [`principle-archival`](plugin/skills/principle-archival/SKILL.md) | Provenance, original order, hierarchy and collective description of records. |
+| | [`principle-writing`](plugin/skills/principle-writing/SKILL.md) | Standalone notes, no research log, the author's voice, revise and consolidate. |
+| | [`principle-markdown`](plugin/skills/principle-markdown/SKILL.md) | Frontmatter, links, blocks, TL;DR, quotation, note shape and diagrams. |
+| **Obsidian** | [`obsidian-bases`](plugin/skills/obsidian-bases/SKILL.md) | Obsidian Bases: `.base` files and embedded base blocks. |
+| | [`obsidian-cli`](plugin/skills/obsidian-cli/SKILL.md) | Drive the running desktop app through the official `obsidian` CLI. |
+| | [`obsidian-clipper`](plugin/skills/obsidian-clipper/SKILL.md) | Author and repair Web Clipper template JSON. |
+| | [`obsidian-sync`](plugin/skills/obsidian-sync/SKILL.md) | Headless Obsidian Sync with the `ob` client. |
+| | [`obsidian-visualize`](plugin/skills/obsidian-visualize/SKILL.md) | JSON Canvas, Excalidraw and Pele mermaid visuals. |
 
 ## Install
 
@@ -129,7 +129,7 @@ Then install and update from the Marketplace tab.
 <summary><b>Hermes</b></summary>
 
 ```sh
-hermes plugins install GoBeromsu/secondbrain-skills --enable
+hermes plugins install "https://github.com/GoBeromsu/secondbrain-skills#plugin" --enable
 ```
 
 A portable plugin; skills resolve as `<namespace>:<name>` and update automatically with `plugins.auto_apply: true`. Do not install the `v0.1.0` tag on Hermes.
@@ -147,9 +147,9 @@ Every push and pull request runs [`validate`](.github/workflows/validate.yml) in
 
 | Check | Tool |
 | --- | --- |
-| Plugin format | `claude plugin validate . --strict` |
+| Plugin format | `claude plugin validate . --strict` and `claude plugin validate plugin --strict` |
 | Manifests parse, share one name and one version | [`scripts/validate.py`](scripts/validate.py) |
-| Each `skills/<name>/SKILL.md` has frontmatter whose `name` is its folder and a description within 1,024 characters | `scripts/validate.py` |
+| Each `plugin/skills/<name>/SKILL.md` has frontmatter whose `name` is its folder and a description within 1,024 characters | `scripts/validate.py` |
 | Every package is listed in both READMEs, and every relative link resolves | `scripts/validate.py` |
 | Every image is recorded in the [asset ledger](assets/asset-ledger.json); SVGs carry no scripts or external references; the icon is a square PNG | `scripts/validate.py` |
 | Bundled scripts compile; optionally, `link-lint.py` reproduces its [eval](evals/README.md) | `scripts/validate.py` |

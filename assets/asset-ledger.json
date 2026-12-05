@@ -42,8 +42,8 @@
       "claims": "decorative mark only; asserts nothing about behavior, support, or verification"
     },
     {
-      "path": "assets/icon.png",
-      "role": "Plugin listing icon, found by `claude plugin validate` at assets/icon.png.",
+      "path": "plugin/icon.png",
+      "role": "Plugin listing icon, shipped inside the plugin/ runtime subdir.",
       "media_type": "image/png",
       "dimensions": {
         "width": 1024,
