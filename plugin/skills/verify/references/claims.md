@@ -75,8 +75,8 @@ The bands overlap and leave gaps, and they are kept as written; no resolving thr
 
 Compare to the declared value:
 
-- Declared > recommended → **OVERCLAIM** (CLAUDE.md shorthand: high-confidence + single source); propose a downgrade or name the sources that would justify it.
-- Declared < recommended → **UNDERCLAIM** (CLAUDE.md shorthand: low-confidence + multi-source). The multiple sources must be **primary**: under the matrix only primary sources raise the recommendation above `low`, so several secondary Raw never make an UNDERCLAIM. Propose an upgrade.
+- Declared > recommended → **OVERCLAIM**; propose a downgrade or name the sources that would justify it.
+- Declared < recommended → **UNDERCLAIM**. The multiple sources must be **primary**: under the matrix only primary sources raise the recommendation above `low`, so several secondary Raw never make an UNDERCLAIM. Propose an upgrade.
 - Otherwise MATCH; when the page falls in an overlap, report MATCH or the flag for each applicable row and leave the choice to the owner.
 
 Any change is a proposal until the owner approves it.

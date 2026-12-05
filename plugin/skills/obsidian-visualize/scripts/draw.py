@@ -271,7 +271,7 @@ def layout_frames(dr, frames, nodes, edges):
             for j, i in enumerate(ix):
                 tab[i] = (j - (len(ix) - 1) / 2) * step
             ups = [i for i in ix if far(i) < c[node]]
-            dns = [i for i in ix if far(i) >= c[node]][::-1]
+            dns = list(reversed([i for i in ix if far(i) >= c[node]]))
             for i in ups + dns:
                 if side == 0:
                     lanes.setdefault(col[ori[i][0]], []).append(("o", i))
@@ -425,7 +425,7 @@ def layout(dr, frames, nodes, edges):
             end = hi + s
     restack()
     for it in range(8):
-        for l in (lays if it % 2 == 0 else lays[::-1]):
+        for l in (lays if it % 2 == 0 else list(reversed(lays))):
             for b in bands:
                 ks = [k for k in l if V[k]["b"] == b]
                 if not ks:

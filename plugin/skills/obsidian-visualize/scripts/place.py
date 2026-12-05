@@ -11,7 +11,9 @@ down to `height` when taller. The plugin CLI cannot do this, so a trusted Excali
 script is written into the vault, run once and always removed.
 Output: {drawing, placed}. Save afterwards with save.py.
 """
-import argparse, json, os, subprocess, sys, time, uuid
+import argparse, json, os, sys, time, uuid
+
+from obs import cli
 
 X = "obsidian-excalidraw-plugin"
 JS = """const a = utils.input; let n = 0;
@@ -32,14 +34,6 @@ for (const p of a.items) {
 const ok = await ea.addElementsToView(false, true, true);
 return {ok, placed: n};
 """
-
-
-def run(*args):
-    try:
-        r = subprocess.run(["obsidian", *args], capture_output=True, text=True, timeout=180)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        sys.exit(f"obsidian CLI failed: {e}")
-    return r.stdout.strip()
 
 
 def parse(out):
@@ -68,7 +62,7 @@ def main():
 
     root = a.vault_root
     if not root:
-        out = run(f"vault={a.vault}", "vault", "info=path")
+        out = cli(f"vault={a.vault}", "vault", "info=path", timeout=180)[0]
         root = out.splitlines()[-1].strip() if out else ""
     if not root or not os.path.isdir(root):
         sys.exit("cannot find vault root; pass --vault-root")
@@ -83,13 +77,13 @@ def main():
         with open(path, "w") as f:
             f.write(JS)
         for _ in range(20):
-            if rel in run(f"vault={a.vault}", "file", f"path={rel}"):
+            if rel in cli(f"vault={a.vault}", "file", f"path={rel}", timeout=180)[0]:
                 break
             time.sleep(0.5)
-        parse(run(f"vault={a.vault}", f"{X}:open", f"path={drawing}"))
-        res = parse(run(f"vault={a.vault}", f"{X}:script", "json=" + json.dumps({
+        parse(cli(f"vault={a.vault}", f"{X}:open", f"path={drawing}", timeout=180)[0])
+        res = parse(cli(f"vault={a.vault}", f"{X}:script", "json=" + json.dumps({
             "apiVersion": 1, "command": "script", "requestId": rid, "path": drawing,
-            "script": rel, "trusted": True, "args": {"items": items}})))
+            "script": rel, "trusted": True, "args": {"items": items}}), timeout=180)[0])
         data = res.get("data") or {}
         if not res.get("ok") or not data.get("ok"):
             sys.exit(f"place failed: {json.dumps(res.get('error') or res)[:500]}")

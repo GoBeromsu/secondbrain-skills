@@ -46,11 +46,11 @@
       "role": "Plugin listing icon, shipped inside the plugin/ runtime subdir.",
       "media_type": "image/png",
       "dimensions": {
-        "width": 1024,
-        "height": 1024
+        "width": 512,
+        "height": 512
       },
       "creator": "secondbrain-skills contributors (GoBeromsu)",
-      "origin": "square crop of the `scripts/art/showcase.py` render (Blender 5.3 Cycles, procedural, no external assets) after the same post-processing",
+      "origin": "square crop of the `scripts/art/showcase.py` render (Blender 5.3 Cycles, procedural, no external assets) after the same post-processing, downscaled to 512 px and quantized to a 256-colour palette to keep the installed plugin small",
       "upstream_source": null,
       "rights": {
         "holder": "Copyright (c) 2026 Obsidian Skills contributors",

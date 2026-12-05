@@ -8,7 +8,9 @@ Usage: export.py <vault-relative drawing> [--out ABS.png] --vault <name>
 The plugin only writes inside the vault, so the PNG is written next to the drawing,
 moved to --out (default: a temp dir) and the vault copy is always removed.
 """
-import argparse, json, os, shutil, struct, subprocess, sys, tempfile, uuid
+import argparse, json, os, shutil, struct, sys, tempfile, uuid
+
+from obs import cli
 
 MAX_PIXELS = 15_000_000
 
@@ -16,14 +18,6 @@ MAX_PIXELS = 15_000_000
 def fail(msg):
     print(msg, file=sys.stderr)
     sys.exit(1)
-
-
-def cli(*args):
-    try:
-        r = subprocess.run(["obsidian", *args], capture_output=True, text=True, timeout=120)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        fail(f"obsidian CLI failed: {e}")
-    return r.stdout.strip(), r.stderr.strip()
 
 
 def parse(out):

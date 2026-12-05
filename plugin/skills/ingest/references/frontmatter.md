@@ -37,7 +37,7 @@ No `created_by` or `authorship` default; a vault whose policy defines its own pr
 | Book chapter (Raw) | `raw-source` | — | — | [book chapter](../assets/book-chapter.md) |
 | Term | `wiki-page` | `terms` | — | [term](../../term/assets/term.md) |
 | Concept | `wiki-page` | `concepts`; `theory`, `method` or `scale` for a paper-derived Concept | — | [concept](../../concept/assets/concept.md) |
-| Entity | live policy | `entities` when typed `wiki-page` | owner-maintained reading status only on a book Entity with `## Reading Progress` | Its type template in `../../entity/assets/` and the rules in `entity`. |
+| Entity | live policy | `entities` when typed `wiki-page` | owner-maintained reading status only on a book Entity with `## Reading Progress` | Its type template in the `entity` skill's `assets/` and the rules in `entity`. |
 | Guide | `wiki-page` | `guides` | — | [guide](../assets/guide.md) |
 | Map | `moc` | — | — | live Map template |
 | Persona | `persona` | — | — | [persona](../assets/persona.md) |
