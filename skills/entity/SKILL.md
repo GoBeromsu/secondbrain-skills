@@ -44,7 +44,6 @@ One source rarely carries all the page needs, so collect evidence first and writ
 
 Fill the type's template. Open `principle-writing` and `principle-markdown`.
 
-- Keep the note's existing line breaks, paragraphs, list and callout layout exactly as written; never re-wrap or re-flow prose you are not changing. Change only the lines your new content touches.
 - Title a person with the real name a source confirms, in its original language and script; never infer one. When none is confirmed, title the page with the name they publicly go by (a pen name or on-air name such as "리히트"), set `real_name: unconfirmed`, and say so in Background: an unconfirmed real name is not a reason to skip the person page, because the owner needs the person and their channel linked. Handles and romanizations go in `aliases`.
 - When the live policy names `layer: entities` for Entities or types them `wiki-page`, a new page also gets the wiki-page fields of the [frontmatter contract](../ingest/references/frontmatter.md): `layer: entities`, `explored: false`, `confidence` and `verificationStatus: unverified`. An existing page keeps its own `explored`, `confidence` and `verificationStatus`.
 - External URLs follow `principle-markdown`'s `*_url` rule, with `feed_url` and `source_url` as the vault's properties define them. Omit unknown slots; never write a bare `url` on a product, even when a registered template still lists it.
