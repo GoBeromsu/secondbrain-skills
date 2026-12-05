@@ -47,9 +47,7 @@ Read the live guideline for the role mappings and the vault-root `AGENTS.md` for
 
 ## Me
 
-`Me.md` at the vault root is the owner's own note about themselves and the one place every skill learns who the owner is: their name, where they are online, and the reuse axes a source can serve. The vault's AGENTS file may name a different path; use that one. There is no separate Core Context or snapshot; never create one. Me is complete when its required sections, `## Name`, `## Links` and `## Reuse Axes`, hold real entries and no template placeholder.
-
-Me is written in the first person, in the owner's language, from [the template](assets/me.md). Other skills read it once per session and pick reuse axes only from its `## Reuse Axes` list.
+`Me.md` at the vault root is the owner's own note about themselves and the one place every skill learns who the owner is. The vault's AGENTS file may name a different path; use that one. There is no separate Core Context or snapshot; never create one. Its shape, including which sections are required, is [the template](assets/me.md); Me is complete when those sections hold real entries and no placeholder. Other skills read it once per session and pick reuse axes only from its `## Reuse Axes` list.
 
 ## Interview — 3 required + optional (answer-1-of-many)
 
@@ -69,7 +67,7 @@ In voice mode one question at a time, in text a batch. After each answer, confir
 
 **F1 — Placeholder replacement.** Fresh targets only; the wiki index and wiki log carry `{your-name}` and `{YYYY-MM-DD}` too. Show the values (name, vault path, today's date in the owner's timezone). After OK, in the freshly scaffolded or starting-vault files only, replace only the literal tokens across `.md`, `.json`, `.yml`/`.yaml` and `.sh` files, `.git` excluded (`sed -i ''` on macOS): `{your-name}`, `{Your Name}`, `{PATH_TO_YOUR_LLM_WIKI}`, `{YYYY-MM-DD}`.
 
-**F2 — Write Me.md.** Draft Me from [the template](assets/me.md) and the interview, in the first person and the owner's language, and delete the template's comments and empty optional sections. Show the draft and confirm. Write it only after OK; an existing Me keeps every section the owner wrote and gains only the approved ones.
+**F2 — Write Me.md.** Draft Me from [the template](assets/me.md) and the interview, following its comments, then remove them. Show the draft and confirm. Write it only after OK; an existing Me keeps every section the owner wrote and gains only the approved ones.
 
 **F3 — Verify replacement.** No replaced token is left in the approved files and nothing else in them changed; the pre-flight `rg -l` without `| wc -l` lists any file still holding one, and `rg -n '\{[^}]+\}' Me.md` finds no placeholder.
 

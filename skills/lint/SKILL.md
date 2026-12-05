@@ -69,7 +69,7 @@ Each row as n/total with every failing path:
 
 ### Step 9: Me
 
-Report a missing vault-root `Me.md`, or a required section (`## Name`, `## Links`, `## Reuse Axes`) that is missing, empty or still holds a template placeholder, and recommend `onboard`.
+Report a missing vault-root `Me.md`, or a section its [template](../onboard/assets/me.md) marks required that is missing, empty or still templated, and recommend `onboard`.
 
 ### Step 10: Link form
 
