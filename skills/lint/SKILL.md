@@ -1,6 +1,6 @@
 ---
 name: "lint"
-description: "Lints a bounded vault scope for mechanical health and reports without editing: broken or orphan links, placement drift, missing frontmatter, wiki index and log sync, MOC coverage, stale pages, link form, frontmatter key order, misplaced URLs, retired keys, stray `status`, unlinked Entity names, horizontal rules and auto zones in wiki pages. Also gives a counts-only status snapshot: page counts, Inbox backlog, recent wiki log entries, property coverage and Core Context age. Use for vault lint, note health, link or frontmatter checks, vault status, stats or a health overview, even when the owner only asks what is broken, how big the backlog is or how far notes drift from the guideline. Quality review belongs to audit, per-claim checks to verify, applying fixes to the Obsidian Linter plugin."
+description: "Lints a bounded vault scope for mechanical health and reports without editing: broken or orphan links, placement drift, missing frontmatter, wiki index and log sync, MOC coverage, stale pages, link form, frontmatter key order, misplaced URLs, retired keys, stray `status`, unlinked Entity names, horizontal rules and auto zones in wiki pages. Also gives a counts-only status snapshot: page counts, Inbox backlog, recent wiki log entries, property coverage and whether Me is complete. Use for vault lint, note health, link or frontmatter checks, vault status, stats or a health overview, even when the owner only asks what is broken, how big the backlog is or how far notes drift from the guideline. Quality review belongs to audit, per-claim checks to verify, applying fixes to the Obsidian Linter plugin."
 license: MIT
 ---
 
@@ -21,7 +21,7 @@ Never open or switch a vault to run a check. A script or step that cannot run go
 
 Pin the scope: a folder, a Map cluster, named notes, or the whole vault only when asked. Run every step unless the owner named a subset. Orphan and MOC checks use the whole vault as the link source even for a folder scope; say which link source was used.
 
-Read the destination's live policy (root `AGENTS.md` or the guideline it names): wiki, source, work and Entity folders, roles and required properties, lifecycle and book Entity types, product Entity types, placement and Persona boundaries. Where it defines a field, value or placement it wins; field names follow `ingest`'s [frontmatter](../ingest/references/frontmatter.md). When it names no roles, report Step 12 as Not checked and route to `onboard`. Read Core Context once (Step 9).
+Read the destination's live policy (root `AGENTS.md` or the guideline it names): wiki, source, work and Entity folders, roles and required properties, lifecycle and book Entity types, product Entity types, placement and Persona boundaries. Where it defines a field, value or placement it wins; field names follow `ingest`'s [frontmatter](../ingest/references/frontmatter.md). When it names no roles, report Step 12 as Not checked and route to `onboard`. Read the vault-root `Me.md` once (Step 9).
 
 ## Process
 
@@ -67,9 +67,9 @@ Each row as n/total with every failing path:
 - **Bias Check:** every `confidence: high` or synthesis-heavy page carries `> [!note] Bias Check` with `Counter-argument:` and `Data gap:`.
 - **Persona health:** `personaOf` resolves to an Entity; `personaMaturity` valid per policy; Simulation Boundary and Accumulation Log present; no Persona content in shared Entity, Term or Concept pages; no Raw in the Entity's `source` the Persona has not absorbed. Spot-check one Quote Bank quote per Persona against the cited Raw's `## Original Content`; a mismatch is a fabrication-level finding.
 
-### Step 9: Core Context
+### Step 9: Me
 
-If the system files Core Context was built from changed after its `snapshot_date`, or the snapshot is over 30 days old, recommend `refresh-context`.
+Report a missing vault-root `Me.md`, or a required section (`## Name`, `## Links`, `## Reuse Axes`) that is missing, empty or still holds a template placeholder, and recommend `onboard`.
 
 ### Step 10: Link form
 
@@ -111,7 +111,7 @@ The same run prints `ORPHAN` (Step 2) and frontmatter `BROKEN` (Step 3).
 
 ## Status mode
 
-When the owner asks for status, stats or an overview rather than problems, report counts only, no findings: Step 1 (each folder as a count, `absent` when the vault lacks it, `unknown` when it could not be counted, never folded into another), the Step 6 Stats-table drift, the Step 8 coverage rows as n/N with the `confidence` and `verificationStatus` breakdowns (values outside the four counted as invalid), the `obsidian://` note count, how many notes carry `status`, `youtube` and `x` (recipe in [checks](references/checks.md)), and Step 9's `snapshot_date` with its age in days. Add the last five wiki log entries (newest at the bottom; git history is no proxy) and how many Inbox items are older than 30 days. Name the roots counted, route each gap in one line (as in [Who fixes what](#who-fixes-what), large or old Inbox to `ingest`, unfinished onboarding to `onboard`), and never combine counts into a score.
+When the owner asks for status, stats or an overview rather than problems, report counts only, no findings: Step 1 (each folder as a count, `absent` when the vault lacks it, `unknown` when it could not be counted, never folded into another), the Step 6 Stats-table drift, the Step 8 coverage rows as n/N with the `confidence` and `verificationStatus` breakdowns (values outside the four counted as invalid), the `obsidian://` note count, how many notes carry `status`, `youtube` and `x` (recipe in [checks](references/checks.md)), and Step 9's Me state (complete, incomplete or missing). Add the last five wiki log entries (newest at the bottom; git history is no proxy) and how many Inbox items are older than 30 days. Name the roots counted, route each gap in one line (as in [Who fixes what](#who-fixes-what), large or old Inbox to `ingest`, unfinished onboarding to `onboard`), and never combine counts into a score.
 
 ## Output
 

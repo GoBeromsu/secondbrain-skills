@@ -9,7 +9,7 @@ Execute every step in order. Asking for ingest authorizes, under the vault's liv
 
 This recipe decides what is written and where. How a note is formed comes from the principles each step names; read `../<principle>/SKILL.md` at that step. Open `principle-knowledge-notes` and `principle-editing` before the first write.
 
-Read the vault's Core Context once per session; use the reuse axes actually registered in its §2, never a fixed list.
+Read the vault-root `Me.md` once per session; use the reuse axes actually registered in its `## Reuse Axes`, never a fixed list.
 
 ## Input
 
@@ -33,7 +33,7 @@ Pick the Raw `category` in this order: the Inbox lane the file sits in; a Web Cl
 Ask exactly one question, and nothing else:
 
 > When your future self opens this source again — why did you collect it, and where do you plan to use it? Leave one line.
-> Reuse axes for reference: {axes registered in Core Context §2}
+> Reuse axes for reference: {axes registered in Me's Reuse Axes}
 
 - Save the answer verbatim as `collectionPurpose`. Skip the question when the task or the capture candidate already states the purpose.
 - When the owner says "you decide", infer the most likely axis, and record the inference and its reason.
