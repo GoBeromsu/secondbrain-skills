@@ -20,7 +20,7 @@ A `.base` file is YAML. This package owns its schema, expressions, functions, vi
 ```yaml
 filters:                         # global: apply to every view
   and:                           # a filter object has exactly ONE key: and, or, not
-    - 'status == "active"'
+    - 'status == "inprogress"'
     - not:
         - 'file.hasTag("archived")'
 
@@ -51,7 +51,7 @@ views:
         direction: ASC | DESC
     filters:                     # view filters, ANDed with the global filters
       and:
-        - 'status == "active"'
+        - 'status == "inprogress"'
     order:                       # columns, left to right -- NOT row order
       - file.name
       - property_name
