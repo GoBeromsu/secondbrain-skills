@@ -7,9 +7,9 @@ Thanks for helping keep the library. This page covers how a change gets onto the
 - **One job per package.** A package is one `plugin/skills/<name>/SKILL.md`. If a change makes a package do a second job, it belongs in another package.
 - **Judgment lives in Markdown.** Selection, classification and stopping rules are written in `SKILL.md`. A script answers one question and never gates a run.
 - **No shared runtime.** No package may require a sibling package, a router or a root skill.
-- **Name siblings, don't link their files.** Text that refers to another package names it (`entity`, `principle-markdown`), never its path (`../entity/SKILL.md`): each package installs on its own.
-- **One rule, one home.** Before adding a rule, grep the principles the package opens; a rule already stated there is not copied.
-- **New packages need the owner's approval.** Absorbing a rule means editing an existing package.
+- **Name siblings, don't link their files.** Text that refers to another package names it (`entity`, `principle-markdown`), never its files (`../entity/SKILL.md`, `../ingest/references/updating.md`): each package installs on its own.
+- **One rule, one home.** Before adding a rule, grep the principles the package opens and their references; a rule already stated there is not copied.
+- **New packages need the owner's approval.** Without approval, a new rule goes into an existing package.
 - **Evidence over claims.** Say which level a change reached (parsed, validated, rendered, run) and what it was run against. A passing check is not a runtime load.
 - **Original or recorded.** Every image is listed in [`assets/asset-ledger.json`](assets/asset-ledger.json). Upstream text or code needs a licence that permits it and an entry in [`NOTICE`](NOTICE) and [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md).
 
