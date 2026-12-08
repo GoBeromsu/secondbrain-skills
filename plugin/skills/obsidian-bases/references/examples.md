@@ -59,7 +59,7 @@ filters:
 
 formulas:
   reading_time: 'if(pages, (pages * 2).toString() + " min", "")'
-  status_icon: 'if(status == "inprogress", "📖", if(status == "done", "✅", "📚"))'
+  status_icon: 'if(status == "inprogress", "📖", if(status == "stop", "⏸️", if(status == "done", "✅", "📚")))'
   year_read: 'if(finished_date, date(finished_date).year, "")'
 
 properties:
