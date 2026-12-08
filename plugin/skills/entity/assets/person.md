@@ -13,8 +13,9 @@ effort: {runtime-reported reasoning effort, or default}
 emails:
   - {email address a source states}
 github_url: {plain URL of their GitHub profile}
+image: {plain URL of a profile photo a source shows}  # only on a lasting host
 instagram_url: {plain URL of their Instagram profile}
-last_interaction: {YYYY-MM-DD of the latest owner record showing direct contact}
+last_interaction: {YYYY-MM-DD of the latest owner record showing direct contact}  # only when a record shows contact
 linkedin_url: {plain URL of their LinkedIn profile}
 model: {runtime-reported model id}
 organization: "[[{organization they belong to}]]"
@@ -46,7 +47,7 @@ youtube_url: {plain URL of their YouTube channel}
 
 ## In My Network
 
-**Last interaction:** [[{YYYY-MM-DD}]] {what happened}, in [[{owner record}]].
+{Only when a record shows direct contact:} **Last interaction:** [[{YYYY-MM-DD}]] {what happened}, in [[{owner record}]].
 
 {How they show up in the owner's records — met, followed, quoted, worked with, introduced by — and what that means for the owner, each sentence citing its record.}[^network]
 
@@ -60,6 +61,8 @@ flowchart LR
 ## Mentions
 
 ```base
+formulas:
+  cover: 'if(note.image, note.image, if(note.cover_url, note.cover_url, ""))'
 filters:
   and:
     - file.hasLink(this.file)
@@ -74,6 +77,10 @@ views:
     sort:
       - property: file.mtime
         direction: DESC
+    image: formula.cover
+    imageFit: cover
+    imageAspectRatio: 0.75
+    cardSize: 160
     limit: 24
 ```
 
