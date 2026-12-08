@@ -13,7 +13,7 @@ effort: {runtime-reported reasoning effort, or default}
 emails:
   - {email address a source states}
 github_url: {plain URL of their GitHub profile}
-image: {plain URL of a profile photo a source shows}  # only on a lasting host
+image_url: {plain URL of a profile photo a source shows}  # only on a lasting host
 instagram_url: {plain URL of their Instagram profile}
 last_interaction: {YYYY-MM-DD of the latest owner record showing direct contact}  # only when a record shows contact
 linkedin_url: {plain URL of their LinkedIn profile}
@@ -62,7 +62,7 @@ flowchart LR
 
 ```base
 formulas:
-  cover: 'if(note.image, note.image, if(note.cover_url, note.cover_url, ""))'
+  cover: 'if(note.image_url, note.image_url, if(note.cover_url, note.cover_url, if(note.image, note.image, "")))'
 filters:
   and:
     - file.hasLink(this.file)
