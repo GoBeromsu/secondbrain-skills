@@ -14,7 +14,7 @@ Open `principle-knowledge-notes` and `principle-editing`, and resolve the roles 
 
 ## Step 2 — Look the term up in the vault
 
-Look it up as the principle describes, adding `obsidian unresolved verbose` filtered to the names, which shows links that already wait for the page, and merge a duplicate as its Duplicates step says (`[[이키가이]]` → `[[Ikigai|이키가이]]`). Updating an existing page, open `principle-writing`; a new related sense joins it.
+Look it up as the principle describes, adding `obsidian unresolved verbose` filtered to the names, which shows links that already wait for the page, and merge a duplicate as the principle's Duplicates bullet says. Updating an existing page, open `principle-writing`; a new related sense joins it.
 
 ## Step 3 — Research
 
