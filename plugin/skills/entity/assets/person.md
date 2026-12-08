@@ -42,7 +42,7 @@ youtube_url: {plain URL of their YouTube channel}
 ## Recent
 
 - [[{YYYY-MM-DD}]] {What they did, said or published} — [{label}]({URL})
-- [[{YYYY-MM-DD}]] {What they did, said or published} — [[{Raw}]]
+- [[{YYYY-MM-DD}]] {What they did, said or published} — [[{Raw the owner handed over}]]
 
 ## In My Network
 

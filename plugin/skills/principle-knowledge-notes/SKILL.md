@@ -26,7 +26,7 @@ Each wiki page holds exactly one kind of knowledge, and the kind decides the tem
 The type decides the template and the folder, so it is settled before an Entity page is written.
 
 - Type an Entity by what it is: person, organization, place, paper, book, media (a publisher that keeps putting things out), product, event (a named happening or programme with a time, one-off or recurring: a hackathon, a scholarship, an award round), or an optional type for any other named individual: a movie, an album, a game title.
-- One video, episode, issue or post is a Raw source, not an Entity; the media Entity that published it lists it.
+- One video, episode, issue or post is a source, not an Entity; the media Entity that published it lists it.
 - An update leaves an Entity's folder and type alone: the owner chose them, and a move breaks links. Moving or retyping is the owner's call.
 - A folder for a new optional type needs the owner's approval.
 
@@ -42,7 +42,7 @@ A vault has three areas with different owners. The vault guideline (its AGENTS f
 | source | Raw captures of what the owner handed over | only when the owner hands material over and asks to ingest or save it: a new Raw, or `ingest`'s own metadata update, stub promotion or appended evidence on an existing Raw; captured text never changes |
 | work | the owner's own notes, projects, logs and permanent notes | nothing in a note marked `authorship: user`; otherwise, in the one note the conversation is about, turn the first mention of a term that now has a page into a `[[wikilink]]`, and nothing more |
 
-- A web page read while answering a question or researching a word stays a `[label](URL)` link on the wiki page. Raw is for what the owner handed over, so it does not become a Raw.
+- A web page an agent found, by searching or while answering, stays a `[label](URL)` link on the wiki page and never becomes a Raw, even when the owner asked to ingest a topic or a person: Raw is only for the article, file or text the owner handed over, and `source` lists only those Raws.
 - In the work area add no sentence or section, and leave every other note alone. The one exception is the `entity` skill moving the owner's own impressions off a person Entity into a new note in the permanent-notes folder the guideline names, sentences unchanged.
 - A wiki Entity with `authorship: user` may still be revised: set it to `authorship: mixed` and keep every sentence the owner wrote unchanged.
 
