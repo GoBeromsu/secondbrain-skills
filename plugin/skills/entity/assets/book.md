@@ -29,11 +29,11 @@ type: {book type the live policy uses}
 # {Title of this edition}
 
 > [!abstract] TL;DR
-> {What the book argues or teaches.} **{Why it matters to the owner's work.}**
+> {What the book argues or teaches.} **{What it means to the owner, from their records.}**
 
 ## Origin
 
-{Author, edition, translator and the problem the author said prompted the book, from the publisher's book introduction.}[^origin]
+{Author, edition, translator and the problem the author said prompted the book, from its official book introduction.}[^origin]
 
 ## Explanation
 
