@@ -194,16 +194,17 @@ def find(text, names, paths, daily_folder=None):
         daily = not m.group(1) and planned_daily_note(m.group(2).replace("\\|", "|"), daily_folder)
         if m.start() != planned and not daily and not resolves(target, names, paths):
             out.append(("BROKEN", m.start(), m.group(0)))
-    return sorted(out + footnotes(text, sp + [(x.start(), x.end()) for x in OBS_COMMENT.finditer(text)]),
-                  key=lambda r: (r[1], r[0]))
+    return sorted(out + footnotes(text, sp), key=lambda r: (r[1], r[0]))
 
 
 def footnotes(text, spans):
     """Obsidian reads no footnote whose label has whitespace; every other label needs both a
     reference and a `[^label]:` definition at a line start. Each label is reported once per side."""
+    spans = spans + [(x.start(), x.end()) for x in OBS_COMMENT.finditer(text)]
+    spans += [(b[1], b[2]) for b in blocks(text, block_spans(text)) if b[0] == "code"]
     out, refs, defs, spaced = [], {}, {}, set()
     for m in FOOTNOTE.finditer(text):
-        if inside(spans, m.start(), m.end()) or not m[1].strip():
+        if inside(spans, m.start(), m.end()):
             continue
         lead = text[text.rfind("\n", 0, m.start()) + 1:m.start()]
         is_def = m[2] == ":" and len(lead) <= 3 and not lead.strip(" ")
