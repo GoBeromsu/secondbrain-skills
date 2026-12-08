@@ -175,8 +175,8 @@ def find(text, names, paths, daily_folder=None):
         if inside(sp, m.start(), m.end()) or m.group(1) == "!":
             continue
         label, dest = m.group(2), m.group(3).strip()
-        if dest[:1] == "<" and dest[-1:] == ">":  # `<...>` destination, which may hold spaces
-            dest = dest[1:-1].strip()
+        if dest[:1] == "<" and ">" in dest:  # `<...>` destination, which may hold spaces
+            dest = dest[1:dest.index(">")].strip()
         if not label.strip() or not dest or dest == "#":
             out.append(("EMPTY-LINK", m.start(), m.group(0)))
             continue
@@ -207,12 +207,13 @@ def url_form(text, spans):
     """External `[label](URL)` links Obsidian does not render: whitespace in the URL, or a `(`
     without its `)`. A `<...>` destination and a quoted title are valid."""
     out = []
+    spans = spans + [(x.start(), x.end()) for x in OBS_COMMENT.finditer(text)]
     for m in LINK_OPEN.finditer(text):
         if inside(spans, m.start(), m.end()):
             continue
         end = text.find("\n", m.end())
         rest = text[m.end():end if end >= 0 else len(text)]
-        if rest.startswith("<"):
+        if rest.lstrip(" \t").startswith("<"):
             continue
         depth, j = 1, 0
         while j < len(rest) and depth:
