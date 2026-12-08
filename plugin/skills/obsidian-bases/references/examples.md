@@ -147,7 +147,7 @@ views:
     limit: 2
 ```
 
-Expected (observed in Obsidian 1.12.7): one group `status inprogress`, rows `Study-B` (1) then `Study-A` (2).
+Expected (observed in Obsidian 1.16.0): one group `status inprogress`, rows `Study-B` (1) then `Study-A` (2).
 
 - `Study-C` is excluded by the filter, not by the limit.
 - `Study-B` comes first because of `sort`; `order` only places the name column left of priority.
