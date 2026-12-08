@@ -59,7 +59,7 @@ filters:
 
 formulas:
   reading_time: 'if(pages, (pages * 2).toString() + " min", "")'
-  status_icon: 'if(status == "reading", "📖", if(status == "done", "✅", "📚"))'
+  status_icon: 'if(status == "inprogress", "📖", if(status == "done", "✅", "📚"))'
   year_read: 'if(finished_date, date(finished_date).year, "")'
 
 properties:
@@ -72,7 +72,7 @@ properties:
 
 views:
   - type: cards
-    name: "Library"
+    name: "Chosen"
     order:
       - cover
       - file.name
@@ -80,13 +80,13 @@ views:
       - formula.status_icon
     filters:
       not:
-        - 'status == "dropped"'
+        - 'status == "backlog"'
 
   - type: table
     name: "Reading List"
     filters:
       and:
-        - 'status == "to-read"'
+        - 'status == "todo"'
     order:
       - file.name
       - author
@@ -125,13 +125,13 @@ views:
 
 ### Worked Example: Expected Rows and Order
 
-State the expected result before opening the app, so a mismatch is a finding. Three notes, all `kind: study`: `Study-A` (`status: active`, `priority: 2`), `Study-B` (`active`, `1`), `Study-C` (`archived`, `0`).
+State the expected result before opening the app, so a mismatch is a finding. Three notes, all `kind: study`: `Study-A` (`status: inprogress`, `priority: 2`), `Study-B` (`inprogress`, `1`), `Study-C` (`done`, `0`).
 
 ```yaml
 filters:
   and:
     - kind == "study"
-    - status == "active"
+    - status == "inprogress"
 views:
   - type: table
     name: Active studies
@@ -147,7 +147,7 @@ views:
     limit: 2
 ```
 
-Expected (observed in Obsidian 1.12.7): one group `status active`, rows `Study-B` (1) then `Study-A` (2).
+Expected (observed in Obsidian 1.16.0): one group `status inprogress`, rows `Study-B` (1) then `Study-A` (2).
 
 - `Study-C` is excluded by the filter, not by the limit.
 - `Study-B` comes first because of `sort`; `order` only places the name column left of priority.

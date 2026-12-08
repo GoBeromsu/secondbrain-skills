@@ -2,7 +2,7 @@
 
 A book is one book Entity (the hub) plus one chapter Raw per chapter, filled as chapters are actually read. The Entity's `## Chapters`, `## Reading Progress` and `## Derived` list the chapter Raws, progress and derived pages. Knowledge is compiled when read, not when scraped; a stub is a future compile target, never evidence that the chapter was read.
 
-Only a book Entity with `## Reading Progress` carries the owner's reading `status`; ingest preserves it and never sets it. Chapter Raws have no `status`; their `Reading Status` callout (`Stub`, `Reading`, `Completed`) records acquisition.
+Only a book Entity with `## Reading Progress` carries the owner's reading `status` (`principle-markdown`'s five values); a new book Entity gets its first value as `entity` describes, and ingest never changes it. Chapter Raws have no `status`; their `Reading Status` callout (`Stub`, `Reading`, `Completed`) records acquisition.
 
 Run Steps 1 and 2 once for the whole book; each stub inherits its `collectionPurpose`. Chapter Raws go into the Books Raw folder with `category: Books` unless live policy or the task names another.
 

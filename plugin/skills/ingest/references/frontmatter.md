@@ -8,7 +8,7 @@ Key form (indentation, quoting, alphabetical order, `*_url` keys, `status`, unkn
 
 - `description` is English, one or two sentences, always double-quoted (`""` when empty).
 - New keys are camelCase, except `*_url` keys, the date keys `date_created`, `date_modified`, `date_ingested`, `date_published` and `conversion_date`, and the kebab-case `source-attachment`, `source-format`, `conversion-tool`, `conversion-fidelity` and `superseded-by`.
-- Only a book Entity with `## Reading Progress` carries `status` (the owner's reading status, never set or changed by ingest); chapter Raws track acquisition in their body callout.
+- Only a book Entity with `## Reading Progress` carries `status` (the owner's reading status in `principle-markdown`'s five values; its first value is set as `entity` describes, and ingest never changes it); chapter Raws track acquisition in their body callout.
 
 ## Required on every note (7) plus provenance
 

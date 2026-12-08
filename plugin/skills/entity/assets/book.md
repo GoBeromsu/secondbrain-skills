@@ -16,6 +16,7 @@ related:
 source:
   - "[[{chapter Raw or owner record the page draws on}]]"
 source_url: {plain URL of the bookstore or publisher page}
+status: {backlog, or the stage the owner stated}
 subtitle: "{subtitle}"
 tags:
   - {subject tag, about five}
