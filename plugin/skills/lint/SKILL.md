@@ -8,7 +8,7 @@ license: MIT
 
 Lint reads structure, not meaning: whether a claim is true is `verify`, whether a cluster agrees with itself is `audit`.
 
-Lint only reports. A run writes nothing (no note, wiki index edit or wiki log entry) and applies no fix, even when the owner asks it to fix what it found; each finding names who fixes it (see [Who fixes what](#who-fixes-what)).
+Lint only reports. A run writes nothing (no note, wiki index edit or wiki log entry) and applies no fix, even when the owner asks it to fix what it found; each finding names who fixes it (see [Who fixes what](#who-fixes-what)). When the owner asks for the fix, hand each finding to the skill named there after the report.
 
 Scripts, each printing `RULE<TAB>path<TAB>line<TAB>text` lines and `# violations=N`, accepting `--baseline` (the previous report's output), and reported verbatim — they decide, not judgment:
 
