@@ -38,11 +38,11 @@ A vault has three areas with different owners. The vault guideline (its AGENTS f
 
 | Role | What it holds | What a skill may write there |
 | --- | --- | --- |
-| wiki | compiled pages: Terms, Concepts, Entities, Guides, Maps | create, revise, overwrite and delete freely |
+| wiki | compiled pages: Terms, Concepts, Entities, Guides, Maps | create the pages the owner asked for, and in `ingest` the pages its source needs; revise, overwrite and delete freely |
 | source | Raw captures of what the owner handed over | only when the owner hands material over and asks to ingest or save it: a new Raw, or `ingest`'s own metadata update, stub promotion or appended evidence on an existing Raw; captured text never changes |
 | work | the owner's own notes, projects, logs and permanent notes | nothing in a note marked `authorship: user`; otherwise, in the one note the conversation is about, turn the first mention of a term that now has a page into a `[[wikilink]]`, and nothing more |
 
-- A web page an agent found, by searching or while answering, stays a `[label](URL)` link on the wiki page and never becomes a Raw, even when the owner asked to ingest a topic or a person: Raw is only for the article, file or text the owner handed over, and `source` lists only those Raws.
+- Unrequested notes make the vault sprawl. What an agent finds on its own while writing a page (a web article, another person or organization) becomes no new note of any kind: cite it as a `[label](URL)` link or footnote, and list a page worth making as a candidate in the report. Only material the owner asked to ingest becomes a Raw, and `source` lists only those Raws.
 - In the work area add no sentence or section, and leave every other note alone. The one exception is the `entity` skill moving the owner's own impressions off a person Entity into a new note in the permanent-notes folder the guideline names, sentences unchanged.
 - A wiki Entity with `authorship: user` may still be revised: set it to `authorship: mixed` and keep every sentence the owner wrote unchanged.
 
