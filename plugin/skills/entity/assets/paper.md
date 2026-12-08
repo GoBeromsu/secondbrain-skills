@@ -1,6 +1,5 @@
 ---
-aliases:
-  - "{full title}"
+aliases: ["{full title}"]
 author:
   - "[[{paper author, in source order}]]"
 citekey: {citekey resolved against the paper}

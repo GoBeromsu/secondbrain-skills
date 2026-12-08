@@ -67,6 +67,13 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 - Name a language on every code fence, and `text` when there is none.
 - Put a space after a closing `**` that follows punctuation and is followed directly by a letter (`**traceability(audit)** suffix`), because that marker does not close the emphasis; leave `**term**suffix` as it is.
 
+## Vault linter
+
+The Obsidian Linter plugin can rewrite a note whenever the owner opens or saves it, which turns an agent's write into a diff and can undo an agent's edit.
+
+- Before writing a note, read the vault's `.obsidian/plugins/obsidian-linter/data.json` when it exists, and write in the shape its enabled rules produce, so a lint changes nothing. [linter](references/linter.md) says what each rule produces. Mind the rules a writer misses most: key order, the order, style and quoting of list values, heading case, and a space wherever Hangul meets a Latin letter, a digit or a closing link or footnote (`Claude Code 의 설정 [^1] 은 2024 년 3 월에`). That spacing can look wrong in Korean, but the Linter adds it on the owner's next open anyway.
+- Where an enabled rule would break a rule here or the source's own words, keep this principle and name the rule in the report.
+
 The vault's live policy overrides any line here. This principle shapes a write the task already asked for; it is not a reason to make one, and not a reason to withhold one.
 
 ## References
@@ -78,3 +85,4 @@ Open only the one the write needs.
 - [embeds](references/embeds.md): embed forms, sizing, external media, search-result embeds.
 - [callouts](references/callouts.md): callout form, folding, nesting, types, custom CSS.
 - [syntax](references/syntax.md): tags, comments, highlights, tables, math, Mermaid fences, footnotes.
+- [linter](references/linter.md): the shape each Obsidian Linter rule gives a note.

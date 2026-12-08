@@ -1,8 +1,7 @@
 ---
-aliases:
-  - "{handle, localized name or romanization}"
+aliases: ["{handle, localized name or romanization}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 blog_url: {plain URL of their blog}
 channels:
   - "[[{media Entity this person runs or hosts}]]"
