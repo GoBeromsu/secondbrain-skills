@@ -53,7 +53,7 @@ type: {book type the live policy uses}
 
 ## Highlights
 
-- {Highlight quoted verbatim} — {date highlighted, YYYY-MM-DD}, p. {page, when the bookstore gives one}
+- {Highlight quoted verbatim} — {date highlighted, YYYY-MM-DD}{, p. page, when the bookstore gives one}
 
 ## Personal Insights
 
