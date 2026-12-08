@@ -15,6 +15,7 @@ FLIPPED = re.compile(r"\(([^()\n\[\]]+)\)\[(https?://[^\]\s]+)\]")
 MDLINK = re.compile(r"(!?)\[([^\]\n]*)\]\(([^)\n]*)\)")
 WIKILINK = re.compile(r"(!?)\[\[([^\]\n]+)\]\]")
 DEEP = re.compile(r"obsidian://[^\s)>\]\"']+")
+FOOTNOTE = re.compile(r"(?<!\\)\[\^([^\]\n]+)\](:?)")
 REFDEF = re.compile(r"^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*\S", re.M)
 FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^[ \t]{0,3}\1[`~]*[ \t]*$|\Z)", re.M | re.S)
 INLINE = re.compile(r"(`+)[^`\n]+?\1")
@@ -193,7 +194,29 @@ def find(text, names, paths, daily_folder=None):
         daily = not m.group(1) and planned_daily_note(m.group(2).replace("\\|", "|"), daily_folder)
         if m.start() != planned and not daily and not resolves(target, names, paths):
             out.append(("BROKEN", m.start(), m.group(0)))
-    return sorted(out, key=lambda r: (r[1], r[0]))
+    return sorted(out + footnotes(text, sp + [(x.start(), x.end()) for x in OBS_COMMENT.finditer(text)]),
+                  key=lambda r: (r[1], r[0]))
+
+
+def footnotes(text, spans):
+    """Obsidian reads no footnote whose label has whitespace; every other label needs both a
+    reference and a `[^label]:` definition at a line start. Each label is reported once per side."""
+    out, refs, defs, spaced = [], {}, {}, set()
+    for m in FOOTNOTE.finditer(text):
+        if inside(spans, m.start(), m.end()) or not m[1].strip():
+            continue
+        lead = text[text.rfind("\n", 0, m.start()) + 1:m.start()]
+        is_def = m[2] == ":" and len(lead) <= 3 and not lead.strip(" ")
+        label = "[^%s]" % m[1]
+        if re.search(r"\s", m[1]):
+            if (label, is_def) not in spaced:
+                spaced.add((label, is_def))
+                out.append(("FOOTNOTE-SPACE", m.start(), label))
+            continue
+        (defs if is_def else refs).setdefault(m[1].casefold(), (m.start(), label))
+    out += [("FOOTNOTE-UNDEFINED", p, l) for k, (p, l) in refs.items() if k not in defs]
+    out += [("FOOTNOTE-UNUSED", p, l) for k, (p, l) in defs.items() if k not in refs]
+    return out
 
 
 # Policy checks (`--checks policy`): Step 12 and frontmatter BROKEN (Step 3); with `--orphans`, ORPHAN

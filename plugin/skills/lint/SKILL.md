@@ -71,7 +71,7 @@ Report a missing vault-root `Me.md`, or a section its [template](../onboard/asse
 
 ### Step 10: Link form
 
-Run `scripts/link-lint.py --vault <vault> --scope <scope>` (offline). Rules: external links are `[label](URL)` (`BARE-URL`, `AUTOLINK`, `EMAIL`, `FLIPPED`, `LABEL-SPACE`, `EMPTY-LINK`), internal links are wikilinks (`MD-INTERNAL`), no `obsidian://` note links (`DEEPLINK`), folder paths in wikilinks only for colliding basenames (`PATH-WIKILINK`), and body wikilinks resolve (`BROKEN`). Report all findings and, with a previous report as `--baseline`, the new ones separately (say when there is none). Then check every Wiki page against `ingest`'s [conformance](../ingest/references/conformance.md) list, with items present and their lines.
+Run `scripts/link-lint.py --vault <vault> --scope <scope>` (offline). Rules: external links are `[label](URL)` (`BARE-URL`, `AUTOLINK`, `EMAIL`, `FLIPPED`, `LABEL-SPACE`, `EMPTY-LINK`), internal links are wikilinks (`MD-INTERNAL`), no `obsidian://` note links (`DEEPLINK`), folder paths in wikilinks only for colliding basenames (`PATH-WIKILINK`), body wikilinks resolve (`BROKEN`), and footnote labels have no spaces and pair a reference with a definition (`FOOTNOTE-SPACE`, `FOOTNOTE-UNDEFINED`, `FOOTNOTE-UNUSED`). Report all findings and, with a previous report as `--baseline`, the new ones separately (say when there is none). Then check every Wiki page against `ingest`'s [conformance](../ingest/references/conformance.md) list, with items present and their lines.
 
 ### Step 11: Live policy conformance
 

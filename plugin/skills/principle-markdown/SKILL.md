@@ -29,6 +29,7 @@ A reader must be able to tell whose words they are reading: the source's, a tran
 - Present a sentence as a quotation only when its source is named and contains it word for word.
 - When prose names a scholarly author to develop an argument, cite in APA 7 in text, without a link (`Author (Year, p. 12)`), and give the full APA 7 entry with one link in `## References`. The author and year orient the reader to the argument.
 - For web pages, GitHub commits and pull requests, specs, tools and datasets, use a numbered footnote (`[^1]` with `[^1]: [label](URL)`), not APA in-text or a References entry. Put the clickable link there so readers can jump to the source without interrupting the prose.
+- Keep footnote labels free of spaces, numbered by preference: Obsidian breaks both ends of `[^New Yorker]`.
 
 ## Diagrams
 

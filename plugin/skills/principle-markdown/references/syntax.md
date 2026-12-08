@@ -68,6 +68,8 @@ Text with a footnote[^1].
 Inline footnote.^[This is inline.]
 ```
 
+A label takes no spaces (`[^1]`, not `[^New Yorker]`); Obsidian renders neither end of a spaced one.
+
 ## Official documentation
 
 - [Obsidian Flavored Markdown](https://help.obsidian.md/obsidian-flavored-markdown)

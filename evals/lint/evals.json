@@ -763,6 +763,56 @@
       ]
     },
     {
+      "id": 26,
+      "eval_name": "footnote-labels",
+      "prompt": "Check the footnotes in fixture-vault: labels Obsidian cannot read, references without a definition and definitions nothing references.",
+      "expected_output": "Reports the spaced label `[^New Yorker]` at its reference and its definition, the undefined `[^2]` and the unused `[^3]` in Footnote Labels.md; the numbered `[^1]`, the inline footnote and the label in inline code are not reported, nor are the clean notes' footnotes.",
+      "files": [
+        "fixture-vault"
+      ],
+      "expectations": [
+        "Footnote Labels.md line 10 and line 21 are reported as FOOTNOTE-SPACE `[^New Yorker]`",
+        "Footnote Labels.md line 14 is reported as FOOTNOTE-UNDEFINED `[^2]`",
+        "Footnote Labels.md line 22 is reported as FOOTNOTE-UNUSED `[^3]`",
+        "`[^1]`, referenced twice and defined once, the inline `^[...]` footnote and `[^code]` in inline code are not reported",
+        "Jane Doe, Northwind Labs and Lumen Notes, whose `[^1]` footnotes pair up, are not reported"
+      ],
+      "paths": [
+        "python"
+      ],
+      "findings": [
+        [
+          "FOOTNOTE-SPACE",
+          "Knowledge/Broken/Footnote Labels.md",
+          10,
+          "[^New Yorker]"
+        ],
+        [
+          "FOOTNOTE-UNDEFINED",
+          "Knowledge/Broken/Footnote Labels.md",
+          14,
+          "[^2]"
+        ],
+        [
+          "FOOTNOTE-SPACE",
+          "Knowledge/Broken/Footnote Labels.md",
+          21,
+          "[^New Yorker]"
+        ],
+        [
+          "FOOTNOTE-UNUSED",
+          "Knowledge/Broken/Footnote Labels.md",
+          22,
+          "[^3]"
+        ]
+      ],
+      "clean_files": [
+        "Knowledge/People/Jane Doe.md",
+        "Knowledge/Organizations/Northwind Labs.md",
+        "Knowledge/Products/Lumen Notes.md"
+      ]
+    },
+    {
       "id": 24,
       "eval_name": "orphan",
       "prompt": "Which wiki pages in fixture-vault does no other note link to?",
@@ -824,6 +874,12 @@
         [
           "ORPHAN",
           "Knowledge/Broken/Entity Folder Mentions.md",
+          1,
+          "no inbound wikilink from another note"
+        ],
+        [
+          "ORPHAN",
+          "Knowledge/Broken/Footnote Labels.md",
           1,
           "no inbound wikilink from another note"
         ],
