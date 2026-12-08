@@ -38,7 +38,8 @@ url: {plain URL of the channel, show or publication}
 
 ## Published
 
-- [[{YYYY-MM-DD}]] [[{Raw of one video, episode, issue or post}]] — {one line on what it covers}
+- [[{YYYY-MM-DD}]] [{title of one video, episode, issue or post}]({URL}) — {one line on what it covers}
+- [[{YYYY-MM-DD}]] [[{Raw the owner handed over}]] — {one line on what it covers}
 
 ## Mentions
 
