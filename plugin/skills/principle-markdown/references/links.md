@@ -14,6 +14,8 @@ Obsidian tracks a wikilink when its target is renamed; a Markdown link to a vaul
 
 Links resolve by file name, not by the `aliases` property. A bare `[[Alias]]` stays unresolved; write `[[Note|Alias]]` to show an alias.
 
+A wikilink ends at `]]` and splits its target at `#` (heading) and `|` (alias), so no link reaches a note whose name holds one of them; leave them out of a new note's name. Parentheses and quotes in a name are safe.
+
 Inside a Markdown table, escape the alias pipe as `[[Note\|Alias]]` so it is not read as a cell delimiter.
 
 ## Block identifiers
@@ -66,3 +68,4 @@ app.metadataCache.getFirstLinkpathDest(linkpath, sourcePath)
 - A returned file whose `path` differs from the intended vault-relative target is a wrong destination, even though nothing reports it as unresolved.
 - "The note has no unresolved links" is not the check. Unrelated links and intentional placeholders say nothing about whether this destination is right.
 - When the app or its index is unavailable, report destination resolution as unverified. A file of the same name existing on disk is not resolution evidence, because a bare stem may resolve elsewhere.
+- From a shell, `obsidian links path=<note>` prints the resolved path of each outgoing link, body and properties alike, and marks a miss `(unresolved)`; compare each path with the intended target.

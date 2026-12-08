@@ -29,6 +29,7 @@ A reader must be able to tell whose words they are reading: the source's, a tran
 - Present a sentence as a quotation only when its source is named and contains it word for word.
 - When prose names a scholarly author to develop an argument, cite in APA 7 in text, without a link (`Author (Year, p. 12)`), and give the full APA 7 entry with one link in `## References`. The author and year orient the reader to the argument.
 - For web pages, GitHub commits and pull requests, specs, tools and datasets, use a numbered footnote (`[^1]` with `[^1]: [label](URL)`), not APA in-text or a References entry. Put the clickable link there so readers can jump to the source without interrupting the prose.
+- Keep footnote labels free of spaces, numbered by preference: Obsidian breaks both ends of `[^New Yorker]`.
 
 ## Diagrams
 
@@ -52,7 +53,7 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 
 ## Links and embeds
 
-- Link a vault note as `[[Note]]` and an external destination as `[label](URL)` in its citation or other appropriate location. Do not leave raw URLs in authored prose; keep literal paths or URLs in commands, code, quotations and captured source text intact.
+- Link a vault note as `[[Note]]` and an external destination as `[label](URL)` in its citation or other appropriate location, wrapping a URL that holds a space or an unmatched `(` as `<URL>` so it still renders. Do not leave raw URLs in authored prose; keep literal paths or URLs in commands, code, quotations and captured source text intact.
 - Use each URL or wikilink target at most once in the note body, counting prose, footnotes and References; frontmatter properties such as `source` and `related` do not count, because readers navigate from the body. A cited work keeps its one link in its References entry or footnote definition. Reuse the same `[^1]` for repeat web citations; use plain text for later mentions of a vault note. Repeating the destination adds no navigation.
 - Call a person by another name with `[[Full Name|Short Name]]` (`[[Ada Lovelace|Ada]]`).
 - Link a note only after reading the target confirms it supports what the sentence says, and create no page just to have a link target.
