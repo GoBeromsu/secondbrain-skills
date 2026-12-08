@@ -27,7 +27,7 @@ A reader must be able to tell whose words they are reading: the source's, a tran
 - Put quoted source text, its translation, its interpretation and the writer's own words in separate paragraphs or under short labels (`Translation`, `Interpretation`, `My words`).
 - Keep a translation out of the blockquote that holds the original, and mark it as a translation.
 - Present a sentence as a quotation only when its source is named and contains it word for word.
-- Quote a sentence whole, never cut with `...`, so the reader need not open the source. To point at it, link its paragraph by block identifier (`[[Source#^r3-dataset]]`): append the `^id` to the end of that paragraph, its text unchanged, the one change this permits in a source note. Links reach paragraphs, not sentences.
+- To point at a quoted sentence, link its paragraph by block identifier (`[[Source#^r3-dataset]]`): append the `^id` to the end of that paragraph, its text unchanged, the one change this permits in a source note. Links reach paragraphs, not sentences.
 - When prose names a scholarly author to develop an argument, cite in APA 7 in text, without a link (`Author (Year, p. 12)`), and give the full APA 7 entry with one link in `## References`. The author and year orient the reader to the argument.
 - For web pages, GitHub commits and pull requests, specs, tools and datasets, use a numbered footnote (`[^1]` with `[^1]: [label](URL)`), not APA in-text or a References entry. Put the clickable link there so readers can jump to the source without interrupting the prose.
 
@@ -62,7 +62,7 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 
 ## Blocks
 
-- Indent each nested list level with the note's existing indent character, and with one tab per level where the note has none; mixed tabs and spaces make list depth ambiguous. Keep nested lines directly under their parent with no blank line between: after a blank line, a tab-indented line renders as a code block.
+- Indent each nested list level with the note's existing indent character, and with one tab per level where the note has none; mixed tabs and spaces make list depth ambiguous.
 - Leave indentation inside code blocks and quotations as the source has it.
 - Name a language on every code fence, and `text` when there is none.
 - Put a space after a closing `**` that follows punctuation and is followed directly by a letter (`**traceability(audit)** suffix`), because that marker does not close the emphasis; leave `**term**suffix` as it is.
