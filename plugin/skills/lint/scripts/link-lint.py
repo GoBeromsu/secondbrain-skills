@@ -16,6 +16,10 @@ MDLINK = re.compile(r"(!?)\[([^\]\n]*)\]\(([^)\n]*)\)")
 WIKILINK = re.compile(r"(!?)\[\[([^\]\n]+)\]\]")
 DEEP = re.compile(r"obsidian://[^\s)>\]\"']+")
 FOOTNOTE = re.compile(r"(?<!\\)\[\^([^\]\n]+)\](:?)")
+LINK_OPEN = re.compile(r"(?<![!\\])\[[^\]\n]*\]\(")
+# A wikilink stops at `]]` and splits its target at `#` and `|`, so a note with one in its name
+# cannot be linked.
+UNLINKABLE = re.compile(r"#|\||\[\[|\]\]")
 REFDEF = re.compile(r"^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*\S", re.M)
 FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^[ \t]{0,3}\1[`~]*[ \t]*$|\Z)", re.M | re.S)
 INLINE = re.compile(r"(`+)[^`\n]+?\1")
@@ -171,6 +175,8 @@ def find(text, names, paths, daily_folder=None):
         if inside(sp, m.start(), m.end()) or m.group(1) == "!":
             continue
         label, dest = m.group(2), m.group(3).strip()
+        if dest[:1] == "<" and dest[-1:] == ">":  # `<...>` destination, which may hold spaces
+            dest = dest[1:-1].strip()
         if not label.strip() or not dest or dest == "#":
             out.append(("EMPTY-LINK", m.start(), m.group(0)))
             continue
@@ -194,7 +200,32 @@ def find(text, names, paths, daily_folder=None):
         daily = not m.group(1) and planned_daily_note(m.group(2).replace("\\|", "|"), daily_folder)
         if m.start() != planned and not daily and not resolves(target, names, paths):
             out.append(("BROKEN", m.start(), m.group(0)))
-    return sorted(out + footnotes(text, sp), key=lambda r: (r[1], r[0]))
+    return sorted(out + footnotes(text, sp) + url_form(text, sp), key=lambda r: (r[1], r[0]))
+
+
+def url_form(text, spans):
+    """External `[label](URL)` links Obsidian does not render: whitespace in the URL, or a `(`
+    without its `)`. A `<...>` destination and a quoted title are valid."""
+    out = []
+    for m in LINK_OPEN.finditer(text):
+        if inside(spans, m.start(), m.end()):
+            continue
+        end = text.find("\n", m.end())
+        rest = text[m.end():end if end >= 0 else len(text)]
+        if rest.startswith("<"):
+            continue
+        depth, j = 1, 0
+        while j < len(rest) and depth:
+            if rest[j] == "\\":
+                j += 2
+                continue
+            depth += (rest[j] == "(") - (rest[j] == ")")
+            j += 1
+        dest = rest if depth else rest[:j - 1]
+        dest = re.sub(r"""[ \t]+(?:"[^"]*"|'[^']*'|\([^()]*\))[ \t]*$""", "", dest.strip())
+        if re.match(r"(?:https?|mailto):", dest, re.I) and (depth or re.search(r"\s", dest)):
+            out.append(("MD-URL-FORM", m.start(), text[m.start():m.end() + j]))
+    return out
 
 
 def footnotes(text, spans):
@@ -778,6 +809,9 @@ def main(argv=None):
         found = []
         if a.checks != "policy":
             found += find(text, names, paths, daily_folder)
+            stem = nfc(os.path.basename(rel)[:-3])
+            if UNLINKABLE.search(stem):
+                found.append(("UNLINKABLE-NAME", 0, stem))
         if a.checks != "link":
             found += find_policy(nfc(rel), text, names, paths, entities, pattern, wiki, lifecycle, folders, book_types,
                                  product_types, inbound, daily_folder)

@@ -57,7 +57,7 @@ Open `principle-archival` for every claim that reports another creator's work: a
 
 ## Step 5 — Save the Raw
 
-Open `principle-archival` and `principle-markdown`. Use [raw](assets/raw.md), filename `{Title}.md` (`{Title} (YYYY-MM-DD).md` when taken).
+Open `principle-archival` and `principle-markdown`. Use [raw](assets/raw.md), filename `{Title}.md` (`{Title} (YYYY-MM-DD).md` when taken), with `#`, `|`, `[[` and `]]` dropped from the title so a wikilink can reach it.
 
 - `## Original Content` holds the source verbatim however long: no summary, no "redacted for brevity". Images stay `![alt](url)` (never downloaded); media URLs, quotes, citations, code and timestamps survive. Follow it with `<!-- end-original-content -->` on its own line.
 - Pasted text is preserved from its first line, including any title, byline, date or URL inside the excerpt; the owner's instructions stay outside it.
