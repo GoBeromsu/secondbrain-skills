@@ -15,7 +15,6 @@ source:
   - "[[{this Raw source}]]"
 tags: {existing tags}
 type: persona
-# Update date_modified and runtime provenance and append this Raw to source. Never change personaMaturity (verify- or owner-gated).
 ---
 
 # {Existing Persona title}

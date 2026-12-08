@@ -1,8 +1,7 @@
 ---
-aliases:
-  - "{alternative name, translation or romanization}"
+aliases: ["{alternative name, translation or romanization}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 date_created: {original creation date, or today for a new page}
 date_end: {YYYY-MM-DD; for recurring, the end of the current or next round}
 date_modified: {today, YYYY-MM-DD}

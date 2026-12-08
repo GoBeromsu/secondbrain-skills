@@ -29,7 +29,7 @@ A reader must be able to tell whose words they are reading: the source's, a tran
 - Present a sentence as a quotation only when its source is named and contains it word for word.
 - When prose names a scholarly author to develop an argument, cite in APA 7 in text, without a link (`Author (Year, p. 12)`), and give the full APA 7 entry with one link in `## References`. The author and year orient the reader to the argument.
 - For web pages, GitHub commits and pull requests, specs, tools and datasets, use a numbered footnote (`[^1]` with `[^1]: [label](URL)`), not APA in-text or a References entry. Put the clickable link there so readers can jump to the source without interrupting the prose.
-- Keep footnote labels free of spaces, numbered by preference: Obsidian breaks both ends of `[^New Yorker]`.
+- Keep footnote labels to a number or one lowercase word (`[^1]`, `[^origin]`): Obsidian breaks both ends of `[^New Yorker]`.
 
 ## Diagrams
 
@@ -49,7 +49,7 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 - Add `status` only to a note that tracks a lifecycle; elsewhere it is noise a Base will still filter on.
 - `status` takes one of six lowercase values, so one Base filter or kanban column works across every kind of note: `backlog` (collected, no commitment yet), `todo` (the owner said they will do or read it), `inprogress` (started), `stop` (started, then paused or dropped; back to `inprogress` when resumed), `review` (finished, waiting for the owner's check or write-up), `done` (finished and checked). A new note starts at `backlog` unless the owner states a later stage; only the owner's words change it, because `todo` and `stop` exist to record what the owner chose, not what an agent inferred from activity or silence. A book's reading state uses the same six. Any other value (`active`, `reading`, `in-progress`) is legacy: report it and leave the mapping to the owner rather than guessing one.
 - Leave `---` out of the body; Obsidian reads it as a frontmatter delimiter, not a separator.
-- Use the key the vault already uses for a meaning, and omit an optional key whose value is unknown rather than inventing one.
+- Use the key the vault already uses for a meaning, and omit an optional key whose value is unknown rather than inventing one, except `aliases: []` and `tags: []`.
 
 ## Links and embeds
 
@@ -66,6 +66,10 @@ Draw a structure the reader would otherwise rebuild in their head: stages, a cha
 - Leave indentation inside code blocks and quotations as the source has it.
 - Name a language on every code fence, and `text` when there is none.
 - Put a space after a closing `**` that follows punctuation and is followed directly by a letter (`**traceability(audit)** suffix`), because that marker does not close the emphasis; leave `**term**suffix` as it is.
+
+## Vault linter
+
+- Before writing a note, read the vault's `.obsidian/plugins/obsidian-linter/data.json` when it exists and write what its enabled rules produce, so a lint changes nothing: sorted list values, Title Case headings, and a space wherever Hangul meets a Latin letter, a digit, a bracket, a link or a footnote (`Claude Code 의 설정 [^1] 은 2024 년 3 월에`).
 
 The vault's live policy overrides any line here. This principle shapes a write the task already asked for; it is not a reason to make one, and not a reason to withhold one.
 

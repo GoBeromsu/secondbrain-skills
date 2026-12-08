@@ -73,4 +73,4 @@ Write a frontmatter tag without the leading `#`. A tag holds letters (any langua
 
 ## Editing an existing block
 
-Change only the requested key. Leave unknown keys, list style and quoting as found, and extend a block list with a block item. Do not convert a value's type to tidy it; a quoted number or a text date may be deliberate.
+Change only the requested key. Leave unknown keys as found. Do not convert a value's type to tidy it; a quoted number or a text date may be deliberate.

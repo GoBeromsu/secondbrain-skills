@@ -17,7 +17,7 @@ I'm [[{Your Name}]].
 
 - {Platform}: [{handle or domain}]({URL})
 
-<!-- Required. One line per place I can be found online: website, blog, GitHub, LinkedIn, X, YouTube... Agents read these to know my public work. -->
+<!-- Required. One line per place I can be found online: website, blog, GitHub, LinkedIn, X, YouTube… Agents read these to know my public work. -->
 
 ## Reuse Axes
 

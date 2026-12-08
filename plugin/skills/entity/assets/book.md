@@ -1,6 +1,5 @@
 ---
-aliases:
-  - "{original-language title, translated title or alternate title}"
+aliases: ["{original-language title, translated title or alternate title}"]
 author:
   - "[[{book author, in the order the book lists them}]]"
 date_created: {original creation date, or today for a new page}
