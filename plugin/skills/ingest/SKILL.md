@@ -17,7 +17,7 @@ Read the vault-root `Me.md` once per session; use the reuse axes actually regist
 - File path or name: read it from the vault, checking the Inbox and its lanes first.
 - Blank, `all`, an Inbox lane, `count`/`status`, or "process the Inbox": the batch in [inbox](references/inbox.md).
 - Raw text: the argument is the source.
-- Named Term with no material handed over: run [`term`](../term/SKILL.md) instead. With material, preserve it as Raws (Steps 3 and 5), then compile the Term by `term`'s rules.
+- A named Term, person, organization or other topic with no material handed over: run `term`, `concept` or `entity` instead, and what a search finds stays a link, not a Raw. With material, preserve it as Raws (Steps 3 and 5), then compile the page by that skill's rules.
 - Repository: [repositories](references/repositories.md) — a Product Entity, no Raw.
 - Paper (DOI, arXiv or journal URL, citekey, or a PDF with Abstract and References): [papers](references/papers.md).
 - Book, chapter, or a docs site with 5+ chapters in its sidebar or TOC: [books](references/books.md).

@@ -38,7 +38,8 @@ url: {plain URL of the channel, show or publication}
 
 ## Published
 
-- [[{YYYY-MM-DD}]] [[{Raw of one video, episode, issue or post}]] — {one line on what it covers}
+- [[{YYYY-MM-DD}]] [{title of one video, episode, issue or post}]({URL}) — {one line on what it covers}
+- [[{YYYY-MM-DD}]] [[{Raw the owner handed over}]] — {one line on what it covers}
 
 ## Mentions
 
@@ -47,17 +48,46 @@ filters:
   and:
     - file.hasLink(this.file)
     - file.path != this.file.path
+    - file.ext == "md"
+    - file.basename != "index"
+    - file.basename != "log"
+formulas:
+  updated: 'file.mtime.format("YYYY-MM-DD")'
+  cover: 'if(note.image_url, note.image_url, if(note.cover_url, note.cover_url, if(note.image, note.image, "")))'
+properties:
+  note.type:
+    displayName: Kind
+  note.description:
+    displayName: Summary
+  formula.updated:
+    displayName: Updated
 views:
   - type: cards
     name: Mentions
+    groupBy:
+      property: type
+      direction: ASC
     order:
       - file.name
-      - file.folder
-      - file.mtime
+      - description
+      - formula.updated
     sort:
       - property: file.mtime
         direction: DESC
-    limit: 24
+    limit: 30
+    image: formula.cover
+    imageFit: cover
+    imageAspectRatio: 1.4
+    cardSize: 160
+  - type: table
+    name: Timeline
+    order:
+      - file.name
+      - type
+      - formula.updated
+    sort:
+      - property: file.mtime
+        direction: DESC
 ```
 
 ## Personal Insights
