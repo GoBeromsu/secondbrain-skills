@@ -76,8 +76,8 @@ views:
     limit: 30
     image: formula.cover
     imageFit: cover
-    imageAspectRatio: 1.4
-    cardSize: 160
+    imageAspectRatio: 0.75
+    cardSize: 110
   - type: table
     name: Timeline
     order:

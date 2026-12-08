@@ -40,8 +40,10 @@ youtube_url: {plain URL of their YouTube channel}
 
 ## Recent
 
-- [[{YYYY-MM-DD}]] {What they did, said or published} — [{label}]({URL})
-- [[{YYYY-MM-DD}]] {What they did, said or published} — [[{Raw the owner handed over}]]
+{What they focus on now, in one line.}[^focus]
+
+- [[{YYYY-MM-DD}]] {One fact} — [{label}]({URL})
+- [[{YYYY-MM-DD}]] {One fact} — [[{Raw the owner handed over}]]
 
 ## In My Network
 
@@ -92,8 +94,8 @@ views:
     limit: 30
     image: formula.cover
     imageFit: cover
-    imageAspectRatio: 1.4
-    cardSize: 160
+    imageAspectRatio: 0.75
+    cardSize: 110
   - type: table
     name: Timeline
     order:
@@ -114,5 +116,6 @@ views:
 - {Author or publisher}. [{Title}]({URL}).
 	- {Publication date, or that none is shown. What it establishes.}
 
+[^focus]: {Locator of the source that states their current focus.}
 [^network]: {Vault note and heading, and what the record alone does not confirm.}
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}
