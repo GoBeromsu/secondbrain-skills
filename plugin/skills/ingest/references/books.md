@@ -39,7 +39,7 @@ Trigger: ingest on a chapter stub, or the owner describing reading it with inten
 ## Bibliographic acquisition
 
 - Prefer the URL the owner supplied. Read a Yes24 product page (`defuddle` or the aside browser) for title, authors, date, ISBN-13, TOC and publisher text. Without a TOC, open `https://www.aladin.co.kr/shop/wproduct.aspx?ISBN=<ISBN13>`; its `…/letslook/…_toc<N>.jpg` images (`_toc1` is the cover) count as TOC only after OCR. For a title or ISBN alone, search Yes24, then Aladin.
-- Record ISBN-13, TOC and cover in the Entity's `## Bibliographic Record` and `## Table of Contents`, each field labelled by origin: storefront metadata, OCR or inferred summary, or owner-supplied context. A storefront blurb or empty TOC is unfinished work, not a book note.
+- Set ISBN-13 and the cover as frontmatter keys and the TOC under `## Table of Contents`; no line is labelled by its origin. A storefront blurb or empty TOC is unfinished work, not a book note.
 - For classic texts distinguish the local title, original title, translator and edition. Search for the existing work and edition (ISBN, author, translator, publisher) before creating; a translated title alone is not a different work, editions are never merged silently, and another title is no reason to rename.
 - The vault's registered book template wins for keys and headings (never an append-only zone), otherwise [book](../../entity/assets/book.md).
 

@@ -7,6 +7,7 @@ date_modified: {today, YYYY-MM-DD}
 description: "{one or two English sentences saying what the publisher puts out}"
 effort: {runtime-reported reasoning effort, or default}
 feed_url: {plain URL of the RSS or podcast feed}
+image: {plain URL of the channel avatar or show artwork}  # only on a lasting host
 instagram_url: {plain URL of the publisher's own Instagram account}
 model: {runtime-reported model id}
 operators:
@@ -52,7 +53,6 @@ filters:
     - file.basename != "log"
 formulas:
   updated: 'file.mtime.format("YYYY-MM-DD")'
-  cover: 'if(note.image_url, note.image_url, if(note.cover_url, note.cover_url, if(note.image, note.image, "")))'
 properties:
   note.type:
     displayName: Kind
@@ -74,7 +74,7 @@ views:
       - property: file.mtime
         direction: DESC
     limit: 30
-    image: formula.cover
+    image: note.image
     imageFit: cover
     imageAspectRatio: 0.75
     cardSize: 110

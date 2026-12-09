@@ -7,6 +7,7 @@ date_modified: {today, YYYY-MM-DD}
 date_published: {publication date of this edition, YYYY-MM-DD}
 description: "{one or two English sentences saying what the book is about}"
 effort: {runtime-reported reasoning effort, or default}
+image: {plain URL of the cover image}
 isbn: "{ISBN-13 of this edition}"
 model: {runtime-reported model id}
 publisher: "{publisher of this edition}"
@@ -27,27 +28,17 @@ type: {book type the live policy uses}
 # {Title of this edition}
 
 > [!abstract] TL;DR
-> {What the book argues or teaches.} **{Why it matters to the owner's work.}**
+> {What the book argues or teaches.} **{What it means to the owner, from their records.}**
 
 ## Origin
 
-{Author, edition, translator and the problem the author said prompted the book.}[^origin]
+{Author, edition, translator and the problem the author said prompted the book, from its official book introduction.}[^origin]
 
 ## Explanation
 
 {The book's central argument or method through one concrete example from it, chapter by chapter only where the order carries the argument.}[^argument]
 
-## Bibliographic Record
-
-- ISBN {ISBN-13} · observed — [{bookstore or publisher}]({URL})
-- Publisher {publisher}, {date published} · observed — [{bookstore or publisher}]({URL})
-- Cover · observed — [{bookstore or publisher}]({URL})
-- {Three-line summary} · inferred
-- {Reading context the owner supplied} · owner
-
 ## Table of Contents
-
-Source: [{bookstore or publisher}]({URL}) · {observed | OCR}
 
 - {Part or chapter title, in original order and language}
 
@@ -61,7 +52,7 @@ Source: [{bookstore or publisher}]({URL}) · {observed | OCR}
 
 ## Highlights
 
-- {Highlight quoted verbatim} — p. {page, or the highlight date when the bookstore gives no page}
+- {Highlight quoted verbatim} — {date highlighted, YYYY-MM-DD}{, p. page, when the bookstore gives one}
 
 ## Personal Insights
 
@@ -79,6 +70,8 @@ Source: [{bookstore or publisher}]({URL}) · {observed | OCR}
 
 - {Author or publisher}. [{Title}]({URL}).
 	- {Publication date, or that none is shown. What it establishes.}
+- {Author}. [{Video or post about the book}]({URL}). {Author's own channel}.
+	- {Date. What the author says about the book there.}
 
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}
 [^argument]: {Chapter and page, and whether the chapter was read in full.}
