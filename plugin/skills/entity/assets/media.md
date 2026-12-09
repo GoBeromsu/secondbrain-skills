@@ -1,13 +1,13 @@
 ---
-aliases:
-  - "{handle, former name or translation}"
+aliases: ["{handle, former name or translation}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 date_created: {original creation date, or today for a new page}
 date_modified: {today, YYYY-MM-DD}
 description: "{one or two English sentences saying what the publisher puts out}"
 effort: {runtime-reported reasoning effort, or default}
 feed_url: {plain URL of the RSS or podcast feed}
+image: {plain URL of the channel avatar or show artwork}  # only on a lasting host
 instagram_url: {plain URL of the publisher's own Instagram account}
 model: {runtime-reported model id}
 operators:
@@ -38,7 +38,8 @@ url: {plain URL of the channel, show or publication}
 
 ## Published
 
-- [[{YYYY-MM-DD}]] [[{Raw of one video, episode, issue or post}]] — {one line on what it covers}
+- [[{YYYY-MM-DD}]] [{title of one video, episode, issue or post}]({URL}) — {one line on what it covers}
+- [[{YYYY-MM-DD}]] [[{Raw the owner handed over}]] — {one line on what it covers}
 
 ## Mentions
 
@@ -47,17 +48,45 @@ filters:
   and:
     - file.hasLink(this.file)
     - file.path != this.file.path
+    - file.ext == "md"
+    - file.basename != "index"
+    - file.basename != "log"
+formulas:
+  updated: 'file.mtime.format("YYYY-MM-DD")'
+properties:
+  note.type:
+    displayName: Kind
+  note.description:
+    displayName: Summary
+  formula.updated:
+    displayName: Updated
 views:
   - type: cards
     name: Mentions
+    groupBy:
+      property: type
+      direction: ASC
     order:
       - file.name
-      - file.folder
-      - file.mtime
+      - description
+      - formula.updated
     sort:
       - property: file.mtime
         direction: DESC
-    limit: 24
+    limit: 30
+    image: note.image
+    imageFit: cover
+    imageAspectRatio: 0.75
+    cardSize: 110
+  - type: table
+    name: Timeline
+    order:
+      - file.name
+      - type
+      - formula.updated
+    sort:
+      - property: file.mtime
+        direction: DESC
 ```
 
 ## Personal Insights

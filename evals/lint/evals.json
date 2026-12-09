@@ -763,6 +763,119 @@
       ]
     },
     {
+      "id": 26,
+      "eval_name": "footnote-labels",
+      "prompt": "Check the footnotes in fixture-vault: labels Obsidian cannot read, references without a definition and definitions nothing references.",
+      "expected_output": "Reports the spaced label `[^New Yorker]` at its reference and its definition, the undefined `[^2]` and the unused `[^3]` in Footnote Labels.md; the numbered `[^1]`, the inline footnote and the label in inline code are not reported, nor are the clean notes' footnotes.",
+      "files": [
+        "fixture-vault"
+      ],
+      "expectations": [
+        "Footnote Labels.md line 10 and line 21 are reported as FOOTNOTE-SPACE `[^New Yorker]`",
+        "Footnote Labels.md line 14 is reported as FOOTNOTE-UNDEFINED `[^2]`",
+        "Footnote Labels.md line 22 is reported as FOOTNOTE-UNUSED `[^3]`",
+        "`[^1]`, referenced twice and defined once, the inline `^[...]` footnote and `[^code]` in inline code are not reported",
+        "Jane Doe, Northwind Labs and Lumen Notes, whose `[^1]` footnotes pair up, are not reported"
+      ],
+      "paths": [
+        "python"
+      ],
+      "findings": [
+        [
+          "FOOTNOTE-SPACE",
+          "Knowledge/Broken/Footnote Labels.md",
+          10,
+          "[^New Yorker]"
+        ],
+        [
+          "FOOTNOTE-UNDEFINED",
+          "Knowledge/Broken/Footnote Labels.md",
+          14,
+          "[^2]"
+        ],
+        [
+          "FOOTNOTE-SPACE",
+          "Knowledge/Broken/Footnote Labels.md",
+          21,
+          "[^New Yorker]"
+        ],
+        [
+          "FOOTNOTE-UNUSED",
+          "Knowledge/Broken/Footnote Labels.md",
+          22,
+          "[^3]"
+        ]
+      ],
+      "clean_files": [
+        "Knowledge/People/Jane Doe.md",
+        "Knowledge/Organizations/Northwind Labs.md",
+        "Knowledge/Products/Lumen Notes.md"
+      ]
+    },
+    {
+      "id": 27,
+      "eval_name": "md-url-form",
+      "prompt": "Check fixture-vault for external markdown links Obsidian would show as plain text because of the URL itself.",
+      "expected_output": "Reports the URL with a space and the URL with an unclosed parenthesis in Link URL Form.md; the balanced-parenthesis, angle-bracket and titled links and the link in inline code are not reported.",
+      "files": [
+        "fixture-vault"
+      ],
+      "expectations": [
+        "Link URL Form.md line 10 is reported as MD-URL-FORM for the space in the URL",
+        "Link URL Form.md line 12 is reported as MD-URL-FORM for the unclosed parenthesis",
+        "The balanced `Foo_(bar)` link, the `<...>` URL, the titled link and the inline-code link are not reported"
+      ],
+      "paths": [
+        "python"
+      ],
+      "findings": [
+        [
+          "MD-URL-FORM",
+          "Knowledge/Broken/Link URL Form.md",
+          10,
+          "[spaced URL](https://example.com/a b)"
+        ],
+        [
+          "MD-URL-FORM",
+          "Knowledge/Broken/Link URL Form.md",
+          12,
+          "[unclosed parenthesis](https://en.wikipedia.org/wiki/Foo_(bar) renders as text."
+        ]
+      ],
+      "clean_files": [
+        "Knowledge/People/Jane Doe.md",
+        "Knowledge/Organizations/Northwind Labs.md",
+        "Knowledge/Products/Lumen Notes.md"
+      ]
+    },
+    {
+      "id": 28,
+      "eval_name": "unlinkable-name",
+      "prompt": "Are there notes in fixture-vault whose file name no wikilink can reach?",
+      "expected_output": "Reports the Raw whose name contains `#`, since a wikilink splits its target at `#`; names with parentheses or quotes are not reported.",
+      "files": [
+        "fixture-vault"
+      ],
+      "expectations": [
+        "`2026-12-08 Lumen Notes release #42` is reported as UNLINKABLE-NAME on line 1",
+        "No other note is reported for its file name"
+      ],
+      "paths": [
+        "python"
+      ],
+      "findings": [
+        [
+          "UNLINKABLE-NAME",
+          "Sources/2026-12-08 Lumen Notes release #42.md",
+          1,
+          "2026-12-08 Lumen Notes release #42"
+        ]
+      ],
+      "clean_files": [
+        "Sources/2026-11-20 Lumen Notes launch post.md"
+      ]
+    },
+    {
       "id": 24,
       "eval_name": "orphan",
       "prompt": "Which wiki pages in fixture-vault does no other note link to?",
@@ -829,6 +942,12 @@
         ],
         [
           "ORPHAN",
+          "Knowledge/Broken/Footnote Labels.md",
+          1,
+          "no inbound wikilink from another note"
+        ],
+        [
+          "ORPHAN",
           "Knowledge/Broken/Frontmatter Entity Link.md",
           1,
           "no inbound wikilink from another note"
@@ -860,6 +979,12 @@
         [
           "ORPHAN",
           "Knowledge/Broken/Layer Fallback Studio.md",
+          1,
+          "no inbound wikilink from another note"
+        ],
+        [
+          "ORPHAN",
+          "Knowledge/Broken/Link URL Form.md",
           1,
           "no inbound wikilink from another note"
         ],

@@ -1,8 +1,7 @@
 ---
-aliases:
-  - "{alternative name or translation}"
+aliases: ["{alternative name or translation}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 confidence: {high | medium | low}
 date_created: {today, YYYY-MM-DD}
 date_modified: {today, YYYY-MM-DD}

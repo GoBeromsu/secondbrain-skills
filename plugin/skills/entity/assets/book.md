@@ -1,14 +1,13 @@
 ---
-aliases:
-  - "{original-language title, translated title or alternate title}"
+aliases: ["{original-language title, translated title or alternate title}"]
 author:
   - "[[{book author, in the order the book lists them}]]"
-cover_url: {plain URL of the cover image}
 date_created: {original creation date, or today for a new page}
 date_modified: {today, YYYY-MM-DD}
 date_published: {publication date of this edition, YYYY-MM-DD}
 description: "{one or two English sentences saying what the book is about}"
 effort: {runtime-reported reasoning effort, or default}
+image: {plain URL of the cover image}
 isbn: "{ISBN-13 of this edition}"
 model: {runtime-reported model id}
 publisher: "{publisher of this edition}"

@@ -1,6 +1,5 @@
 ---
-aliases:
-  - "{short name}"
+aliases: ["{short name}"]
 author:
   - "[[{original author}]]"
 category: {registered Raw category}

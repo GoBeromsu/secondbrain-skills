@@ -1,6 +1,5 @@
 ---
-aliases:
-  - "ch{NN} {chapter title}"
+aliases: ["ch{NN} {chapter title}"]
 author:
   - "[[{book author}]]"
 book: "[[{book Entity}]]"

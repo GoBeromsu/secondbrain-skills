@@ -1,8 +1,7 @@
 ---
-aliases:
-  - "{handle, localized name or romanization}"
+aliases: ["{handle, localized name or romanization}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 blog_url: {plain URL of their blog}
 channels:
   - "[[{media Entity this person runs or hosts}]]"
@@ -13,8 +12,9 @@ effort: {runtime-reported reasoning effort, or default}
 emails:
   - {email address a source states}
 github_url: {plain URL of their GitHub profile}
+image: {plain URL of a profile photo a source shows}  # only on a lasting host
 instagram_url: {plain URL of their Instagram profile}
-last_interaction: {YYYY-MM-DD of the latest owner record showing direct contact}
+last_interaction: {YYYY-MM-DD of the latest owner record showing direct contact}  # only when a record shows contact
 linkedin_url: {plain URL of their LinkedIn profile}
 model: {runtime-reported model id}
 organization: "[[{organization they belong to}]]"
@@ -41,12 +41,14 @@ youtube_url: {plain URL of their YouTube channel}
 
 ## Recent
 
-- [[{YYYY-MM-DD}]] {What they did, said or published} — [{label}]({URL})
-- [[{YYYY-MM-DD}]] {What they did, said or published} — [[{Raw}]]
+{What they focus on now, in one line.}[^focus]
+
+- [[{YYYY-MM-DD}]] {One fact} — [{label}]({URL})
+- [[{YYYY-MM-DD}]] {One fact} — [[{Raw the owner handed over}]]
 
 ## In My Network
 
-**Last interaction:** [[{YYYY-MM-DD}]] {what happened}, in [[{owner record}]].
+{Only when a record shows direct contact:} **Last interaction:** [[{YYYY-MM-DD}]] {what happened}, in [[{owner record}]].
 
 {How they show up in the owner's records — met, followed, quoted, worked with, introduced by — and what that means for the owner, each sentence citing its record.}[^network]
 
@@ -64,17 +66,45 @@ filters:
   and:
     - file.hasLink(this.file)
     - file.path != this.file.path
+    - file.ext == "md"
+    - file.basename != "index"
+    - file.basename != "log"
+formulas:
+  updated: 'file.mtime.format("YYYY-MM-DD")'
+properties:
+  note.type:
+    displayName: Kind
+  note.description:
+    displayName: Summary
+  formula.updated:
+    displayName: Updated
 views:
   - type: cards
     name: Mentions
+    groupBy:
+      property: type
+      direction: ASC
     order:
       - file.name
-      - file.folder
-      - file.mtime
+      - description
+      - formula.updated
     sort:
       - property: file.mtime
         direction: DESC
-    limit: 24
+    limit: 30
+    image: note.image
+    imageFit: cover
+    imageAspectRatio: 0.75
+    cardSize: 110
+  - type: table
+    name: Timeline
+    order:
+      - file.name
+      - type
+      - formula.updated
+    sort:
+      - property: file.mtime
+        direction: DESC
 ```
 
 ## Background
@@ -86,5 +116,6 @@ views:
 - {Author or publisher}. [{Title}]({URL}).
 	- {Publication date, or that none is shown. What it establishes.}
 
+[^focus]: {Locator of the source that states their current focus.}
 [^network]: {Vault note and heading, and what the record alone does not confirm.}
 [^origin]: {Locator, and the limit of this evidence when it changes how to read the claim.}

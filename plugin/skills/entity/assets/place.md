@@ -1,9 +1,8 @@
 ---
 address: "{street address a source states}"
-aliases:
-  - "{local-script name, translation or former name}"
+aliases: ["{local-script name, translation or former name}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 coordinates: "{latitude, longitude}"
 date_created: {original creation date, or today for a new page}
 date_modified: {today, YYYY-MM-DD}

@@ -1,8 +1,7 @@
 ---
-aliases:
-  - "{alternative name, translation or romanization}"
+aliases: ["{alternative name, translation or romanization}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 date_created: {original creation date, or today for a new page}
 date_modified: {today, YYYY-MM-DD}
 description: "{one or two English sentences saying what it is}"
