@@ -8,7 +8,7 @@ license: MIT
 
 Lint reads structure, not meaning: whether a claim is true is `verify`, whether a cluster agrees with itself is `audit`.
 
-Lint only reports. A run writes nothing (no note, wiki index edit or wiki log entry) and applies no fix, even when the owner asks it to fix what it found; each finding names who fixes it (see [Who fixes what](#who-fixes-what)).
+Lint only reports. A run writes nothing (no note, wiki index edit or wiki log entry) and applies no fix, even when the owner asks it to fix what it found; each finding names who fixes it (see [Who fixes what](#who-fixes-what)). When the owner asks for the fix, run the skill named for each finding after the report; findings left to the owner stay reported.
 
 Scripts, each printing `RULE<TAB>path<TAB>line<TAB>text` lines and `# violations=N`, accepting `--baseline` (the previous report's output), and reported verbatim — they decide, not judgment:
 
@@ -35,7 +35,7 @@ Step 12's `ORPHAN`: a Wiki page no other note wikilinks to (body or frontmatter,
 
 ### Step 3: Broken links
 
-Body links come from Step 10's `BROKEN`, frontmatter links from Step 12's `BROKEN` (on the key's line; `author` and a Term's `domain` are skipped). `marksman-lint.py` adds `BROKEN-HEADING` and `AMBIGUOUS-LINK`. Name each likely fix: a renamed target (search for it with `qmd query` or `rg`), a page to create, or a link to remove.
+Body links come from Step 10's `BROKEN`, frontmatter links from Step 12's `BROKEN` (on the key's line; `author` and a Term's `domain` are skipped). `marksman-lint.py` adds `BROKEN-HEADING` and `AMBIGUOUS-LINK`. Name each likely fix: a renamed target (search for it with `qmd query` or `rg`), an existing page for the same referent (a duplicate that `term`, `concept` or `entity` merges), a page to create, or a link to remove.
 
 Not broken: a link to an existing Inbox candidate; unresolved `author` values and Term `domain` vocabulary; the Term template's final Related Terms candidate (Step 10); and a missing daily note linked by a valid calendar date when live policy declares the optional `daily-notes` role (a row such as `` | daily-notes | `Journal/` | `YYYY-MM-DD` filenames. ``), by basename or declared path. Other folders, invalid dates, embeds and links with fragments are still broken. Never create the target.
 
@@ -118,7 +118,7 @@ Report in the conversation using [report](references/report.md).
 ## Who fixes what
 
 - **Frontmatter** (key order, URL keys, retired keys and duplicate spellings, stray `status`, a known value): the owner, through the Obsidian Linter plugin; name the Linter rule or the key to change.
-- **Body and links** (link form, unlinked Entity names, horizontal rules, auto-zone headings, broken links): the owner, or the skill that writes that page (`ingest` and the page-writing skills) when it next touches it. A bare URL becomes `[label](URL)` with a label from the surrounding text or note title, never fetched; a `BROKEN` link is repaired only to a confirmed renamed target.
+- **Body and links** (link form, unlinked Entity names, horizontal rules, auto-zone headings, broken links): the owner, or the skill that writes that page (`ingest` and the page-writing skills) when it next touches it. A bare URL becomes `[label](URL)` with a label from the surrounding text or note title, never fetched; a `BROKEN` link is repaired only to a confirmed renamed target or to the canonical page of the same referent.
 - **Catalog and placement** (MOCs, wiki index and log, unregistered folders, kind values, Term retitles and reclassifications): the owner, with the registered folder or title from live policy; content gaps to `ingest`.
 - **Claims and verification fields** (`confidence`, `verificationStatus`, Contradiction callouts, `explored`): `verify`.
 

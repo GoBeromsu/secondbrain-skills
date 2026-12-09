@@ -14,10 +14,7 @@ Open `principle-knowledge-notes` and `principle-editing`, and resolve the roles 
 
 ## Step 2 — Look the term up in the vault
 
-Look it up as the principle describes, adding `obsidian unresolved verbose` filtered to the names, which shows links that already wait for the page. Updating an existing page, open `principle-writing`; a new related sense joins it.
-
-- Fold an empty or stub wiki page for the same referent into the Term: copy its content and properties, leave the stub itself as it is (renaming, moving or emptying it would break or rewrite links in Raw and work notes), and report it with its backlinks so the owner can retire it.
-- Retarget links to the same referent at the Term by editing the link inside wiki pages, keeping their display text (`[[이키가이]]` → `[[Ikigai|이키가이]]`); an alias alone does not resolve a link. Outside the wiki only the work note changes (Step 5); list the rest as candidates.
+Look it up as the principle describes, adding `obsidian unresolved verbose` filtered to the names, which shows links that already wait for the page, and merge a duplicate as the principle's Duplicates bullet says. Updating an existing page, open `principle-writing`; a new related sense joins it.
 
 ## Step 3 — Research
 
