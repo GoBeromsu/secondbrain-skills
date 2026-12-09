@@ -1,8 +1,7 @@
 ---
-aliases:
-  - "{repository name, package name or former name}"
+aliases: ["{repository name, package name or former name}"]
 author:
-  - "{author the live policy names, otherwise the writing agent's role name}"
+  - {author the live policy names, otherwise the writing agent's role name}
 date_created: {original creation date, or today for a new page}
 date_modified: {today, YYYY-MM-DD}
 description: "{one or two English sentences saying what the product is}"
@@ -18,7 +17,6 @@ tags:
   - {subject tag, about five}
 type: {product type the live policy uses}
 website_url: {plain URL on any other host, including GitLab, github.io or cli.github.com}
-# A product may carry both URL slots. Omit unknown slots and never use a bare url key.
 ---
 
 # {Product name}

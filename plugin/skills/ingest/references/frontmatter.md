@@ -17,7 +17,7 @@ Key form (indentation, quoting, alphabetical order, `*_url` keys, `status`, unkn
 | `type` | role value from the table below |
 | `aliases` | list of alternative names |
 | `description` | English, double-quoted |
-| `author` | list of quoted `"[[Name]]"` people (a missing target is no reason to create an Entity). Raw: the original author(s). Book and paper Entities: the work's authors in source order. Agent-written pages: the author live policy names, else the agent's role name (`Claude`, `Codex`, …). |
+| `author` | list of quoted `"[[Name]]"` people (a missing target is no reason to create an Entity). Here and in every other key that names people, `Name` is the real name a source confirms, never a blog ID or handle (`benedict.lee`); with no confirmed real name, keep the handle and say so in `## Ingest Notes`. Raw: the original author(s). Book and paper Entities: the work's authors in source order. Agent-written pages: the author live policy names, else the agent's role name (`Claude`, `Codex`, …). |
 | `date_created` | creation date of this note |
 | `date_modified` | last modification date of this note |
 | `tags` | list |
