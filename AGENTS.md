@@ -14,5 +14,5 @@ Rules for agents editing this repository. Keep every file as short as its job al
 
 ## Changing a skill
 
-- Run its eval against the previous snapshot with the skill-creator layout (`evals/agent_run.py`), and keep results in the ignored `evals/results/`.
+- Update Anthropic's skill-creator to latest, then run its eval against the previous snapshot with the skill-creator layout (`evals/agent_run.py`), and keep results in the ignored `evals/results/`.
 - Pass `python3 scripts/validate.py` before committing.
