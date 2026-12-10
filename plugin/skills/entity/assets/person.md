@@ -71,6 +71,7 @@ filters:
     - file.basename != "log"
 formulas:
   updated: 'file.mtime.format("YYYY-MM-DD")'
+  cover: 'if(note.image, note.image, if(note.cover_url, note.cover_url, ""))'
 properties:
   note.type:
     displayName: Kind
@@ -92,8 +93,7 @@ views:
       - property: file.mtime
         direction: DESC
     limit: 30
-    image: note.image
-    imageFit: cover
+    image: formula.cover
     imageAspectRatio: 0.75
     cardSize: 110
   - type: table
